@@ -1,0 +1,1 @@
+Ett preliminärt datum läses ändå som ett besked. Datumet saknar stöd i underlaget. Prova igen.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sv">
+<head><meta charset="utf-8"><title>Bygg undertext (WebVTT) ur MP3 och manus</title></head>
+<body>
+<h1>Bygg undertext ur MP3 och manus</h1>
+<p>Öppna sidan via en lokal webbserver från repots rot, till exempel <code>http://localhost:8790/talisence-demo/tools/make-vtt.html</code>.
+Sidan läser <code>audio/&lt;id&gt;.mp3</code> och <code>audio/manus/&lt;id&gt;.md</code>, hittar pauserna i ljudet och lägger
+varje replik vid närmaste paus. Repliken är manusets text, ordagrant. Resultatet visas nedan och kopieras till <code>audio/&lt;id&gt;.vtt</code>.
+Tiderna är uppskattade från pauserna i ljudet, inte från en ordnivåtranskribering.</p>
+<p><label>Id <input id="id" value="resultat"></label> <button id="go">Bygg</button></p>
+<pre id="out"></pre>
+<script>
+function spoken(md){md=md.replace(/\r/g,'');const i=md.indexOf('\n---\n');return md.slice(i+5).trim()}
+function sentences(t){return t.split(/\n\s*\n/).flatMap(p=>p.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+["”]?(\s|$)/g)||[p]).map(s=>s.trim()).filter(Boolean)}
+function group(ss){const out=[];let cur='';for(const s of ss){if(cur&&(cur+' '+s).length>120){out.push(cur);cur=s}else cur=cur?cur+' '+s:s}if(cur)out.push(cur);return out}
+function ts(x){const m=Math.floor(x/60),s=(x-m*60).toFixed(3).padStart(6,'0');return String(m).padStart(2,'0')+':'+s}
+async function buildVtt(id){
+  const [buf,md]=await Promise.all([fetch('../audio/'+id+'.mp3').then(r=>{if(!r.ok)throw new Error('MP3 saknas: '+id);return r.arrayBuffer()}),fetch('../audio/manus/'+id+'.md').then(r=>r.text())]);
+  const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
+  const audio=await ctx.decodeAudioData(buf),d=audio.getChannelData(0),sr=audio.sampleRate,win=Math.round(sr*0.02);
+  const rms=[];for(let i=0;i+win<=d.length;i+=win){let a=0;for(let j=i;j<i+win;j++)a+=d[j]*d[j];rms.push(Math.sqrt(a/win))}
+  const peak=Math.max(...rms),thr=peak*0.04,frame=win/sr;
+  const loud=rms.map(v=>v>thr),first=loud.indexOf(true)*frame,last=(loud.lastIndexOf(true)+1)*frame;
+  const gaps=[];let k=0;while(k<loud.length){if(!loud[k]){let e=k;while(e<loud.length&&!loud[e])e++;const a=k*frame,b=e*frame;if(b-a>=0.18&&a>first&&b<last)gaps.push({a,b,m:(a+b)/2});k=e}else k++}
+  const cues=group(sentences(spoken(md))),total=cues.reduce((n,c)=>n+c.length,0);
+  let acc=0,prev=first;const res=[];
+  cues.forEach((c,i)=>{acc+=c.length;let end=last;if(i<cues.length-1){const guess=first+(last-first)*acc/total;const cand=gaps.filter(g=>g.m>prev+0.5&&Math.abs(g.m-guess)<2.5).sort((x,y)=>Math.abs(x.m-guess)-Math.abs(y.m-guess))[0];end=cand?cand.a:guess}
+    res.push({a:prev,b:end,t:c});prev=end;const nx=gaps.find(g=>g.a===end);if(nx)prev=nx.b});
+  return 'WEBVTT\n\n'+res.map(r=>ts(Math.max(0,r.a-0.05))+' --> '+ts(r.b+0.15)+'\n'+r.t).join('\n\n')+'\n';
+}
+window.buildVtt=buildVtt;
+document.getElementById('go').onclick=async()=>{const o=document.getElementById('out');try{o.textContent=await buildVtt(document.getElementById('id').value.trim())}catch(e){o.textContent=String(e)}};
+</script>
+</body>
+</html>
