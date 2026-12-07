@@ -1,21 +1,20 @@
 # Berättarmanus – fliken "Resultat"
 
 - Ljudfil: `audio/resultat.mp3`
-- Röst: svensk, lugn och vardaglig. Ungefär 60–75 sekunder.
-- Läses som talspråk. Pauser markeras med en tom rad.
+- Ungefär 60–75 sekunder. Läses som talspråk. En tom rad är ett stycke och en naturlig paus.
 
 ---
 
-Hej! Det här är ett exempel på hur en personlig lärväg kan se ut hos TaliSence.
+Hej, och välkommen. Det här är ett exempel på hur en personlig lärväg kan se ut hos TaliSence.
 
-Vi följer Sara. Hon är HR-chef och ska införa AI i sitt team. Sara är påhittad, och allt du ser här är förifyllda exempel. Ingen riktig kartläggning görs och inget sparas.
+Vi följer Sara. Sara är HR-chef och ska införa AI i sitt team. Hon är en påhittad person, och allt du ser här är förifyllda exempel. Ingen riktig kartläggning görs, och ingenting sparas.
 
-Sara använder redan AI för att skriva och sammanfatta texter. Men hon är osäker på vilka HR-uppgifter teamet ska börja med, och hur de ska granska det AI svarar.
+Sara använder redan AI för att skriva och sammanfatta texter. Men hon är osäker på vilka HR-uppgifter teamet ska börja med, och hur de ska granska det som AI svarar.
 
-Så här kan ett resultat från Capability Check se ut för henne. Hon kan redan använda AI för enklare skrivuppgifter. Det hon behöver utveckla är att välja rätt användningsområden och att kvalitetssäkra resultatet. Och därför börjar hon med kursen AI för HR-chefer, på nivån Grund.
+Så här kan ett resultat från Capability Check se ut för henne. Resultatet är ett förberett exempel. Det kommer alltså inte från ett test som Sara faktiskt har gjort.
 
-Sedan tar vi tre steg, från behov till praktisk användning. Först väljer Sara en HR-uppgift. Sedan provar hon AI på uppgiften och granskar utkastet. Och till sist visar hon vad hon kan, genom att bedöma ett AI-förslag.
+Enligt exemplet kan hon redan använda AI för enklare skrivuppgifter. Det hon behöver utveckla är att välja lämpliga användningsområden, och att kvalitetssäkra resultatet. Därför börjar hon med kursen AI för HR-chefer, på nivån Grund.
 
-Tänk på att de tre stegen bara är en demonstration, inte hela kursen. Resultatet är förberett för exemplet och kommer inte från ett riktigt test.
+Sedan följer tre steg, från behov till praktisk användning. Först väljer Sara en HR-uppgift. Sedan provar hon AI på uppgiften och granskar utkastet. Och till sist visar hon vad hon kan, genom att bedöma ett förslag från AI.
 
-Klicka på "1. Välj uppgift" när du vill gå vidare.
+De tre stegen är en demonstration. De är inte hela kursen.
