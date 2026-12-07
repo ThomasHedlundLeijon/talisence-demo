@@ -50,7 +50,9 @@ const review=document.getElementById('review'),bars=[...document.querySelectorAl
 const tabBar=document.getElementById('speakbar'),fbBar=document.getElementById('feedback-speak'),revBar=bars.find(b=>b.dataset.speak==='prova-granskning');
 const autoBtn=document.getElementById('mode-auto'),manBtn=document.getElementById('mode-manual'),soundBtn=document.getElementById('sound');
 const player=window.HTMLAudioElement?new Audio():null;
-let mode='manual',soundOn=true,autoRun=0,answer=null,run=0,cues=null,capFail=false,active=null;
+let mode='manual',soundOn=true,autoRun=0,answer=null,run=0,cues=null,capFail=false,active=null,cur=null;
+/* Avslutningen spelas under återkopplingen: sist i den automatiska demon och efter rätt svar (C) när man klickar själv. */
+const END={file:'avslut',what:'avslutningen'};
 function q(bar){return{btn:bar.querySelector('button'),st:bar.querySelector('[role="status"]'),cap:bar.nextElementSibling}}
 bars.forEach(bar=>{bar.dataset.idle=q(bar).st.textContent});
 function secs(t){return t.trim().split(':').map(Number).reduce((a,b)=>a*60+b,0)}
@@ -59,11 +61,11 @@ function tabName(id){const t=tabs.find(x=>x.dataset.go===id);return t?t.textCont
 function clip(bar){const k=bar.dataset.speak;if(k==='tab'){const id=panes.find(p=>!p.hidden).id;return{file:id,what:'fliken ”'+tabName(id)+'”'}}if(k==='feedback')return answer?{file:'visa-svar-'+answer,what:'återkopplingen på svar '+answer.toUpperCase()}:null;return{file:k,what:'granskningen'}}
 function showCap(){if(!player||!cues||!active)return;const{cap}=q(active),t=player.currentTime,c=cues.filter(x=>x.a<=t).pop()||cues[0],txt=c?c.t:'';if(cap.textContent!==txt)cap.textContent=txt;cap.hidden=!txt}
 function setOn(bar,on){const{btn}=q(bar);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?bar.dataset.on:bar.dataset.off}
-function release(){run++;if(player){player.onplaying=player.ontimeupdate=player.onended=player.onerror=null;player.pause();player.removeAttribute('src');player.load()}cues=null;capFail=false;bars.forEach(bar=>{setOn(bar,false);const{cap}=q(bar);cap.textContent='';cap.hidden=true});active=null}
+function release(){run++;if(player){player.onplaying=player.ontimeupdate=player.onended=player.onerror=null;player.pause();player.removeAttribute('src');player.load()}cues=null;capFail=false;cur=null;bars.forEach(bar=>{setOn(bar,false);const{cap}=q(bar);cap.textContent='';cap.hidden=true});active=null}
 function stop(){release();bars.forEach(bar=>{q(bar).st.textContent=bar.dataset.idle})}
 function capMsg(){return capFail?' Undertexten saknas eller kunde inte laddas.':''}
 function soundMsg(){return soundOn?'':' Ljudet är avstängt, bara texten visas.'}
-function play(bar,onDone){stop();const c=clip(bar);if(!c||!player)return false;const me=run,{st}=q(bar),a=player;let started=false;active=bar;a.muted=!soundOn;st.textContent='Laddar uppläsningen av '+c.what+' …';
+function play(bar,onDone,over){stop();const c=over||clip(bar);if(!c||!player)return false;const me=run,{st}=q(bar),a=player;let started=false;active=bar;cur=c;a.muted=!soundOn;st.textContent='Laddar uppläsningen av '+c.what+' …';
 const fail=()=>{if(me!==run)return;release();st.textContent='Ljudfilen för '+c.what+' saknas eller kunde inte laddas. Ingen uppläsning spelas.';if(onDone)onDone(false)};
 fetch('audio/'+c.file+'.vtt',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(parseVtt).then(x=>{if(me!==run)return;if(!x)throw 0;cues=x;showCap()}).catch(()=>{if(me!==run)return;capFail=true;if(started)st.textContent='Spelar upp '+c.what+'.'+soundMsg()+capMsg()});
 a.onplaying=()=>{if(me!==run)return;started=true;setOn(bar,true);st.textContent='Spelar upp '+c.what+'.'+soundMsg()+capMsg()};
@@ -76,7 +78,7 @@ function resetDemo(){chooseAnswer(null);review.open=false;show('resultat')}
 function setMode(m){mode=m;autoBtn.setAttribute('aria-pressed',String(m==='auto'));autoBtn.textContent=m==='auto'?'⏹ Stoppa automatisk demo':'▶ Automatisk demo';manBtn.setAttribute('aria-pressed',String(m==='manual'));q(tabBar).btn.hidden=m!=='manual'}
 function cancelAuto(){autoRun++;if(mode==='auto')setMode('manual')}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function say(bar){return new Promise(res=>{if(!play(bar,res))res(false)})}
+function say(bar,over){return new Promise(res=>{if(!play(bar,res,over))res(false)})}
 async function startAuto(){cancelAuto();const me=autoRun;setMode('auto');resetDemo();
 const steps=[()=>say(tabBar),
 async()=>{show('uppgift');return say(tabBar)},
@@ -86,17 +88,17 @@ async()=>{show('visa');return say(tabBar)},
 async()=>{chooseAnswer('a');document.querySelector('.answers').scrollIntoView({behavior:'smooth',block:'center'});await wait(900);return say(fbBar)},
 async()=>{chooseAnswer('c');await wait(900);return say(fbBar)}];
 for(const step of steps){if(me!==autoRun)return;const ok=await step();if(me!==autoRun)return;if(!ok){setMode('manual');return}await wait(1200)}
-if(me!==autoRun)return;setMode('manual');q(tabBar).st.textContent='Den automatiska demon är klar. Klicka själv för att utforska i egen takt, så förklarar rösten det du trycker på.'}
+if(me!==autoRun)return;await say(fbBar,END);if(me!==autoRun)return;setMode('manual');q(tabBar).st.textContent='Den automatiska demon är klar. Klicka själv för att utforska i egen takt, så förklarar rösten det du trycker på.'}
 /* Ett eget klick under den automatiska demon tar över: demon stannar och sidan går över till
    ”Klicka själv”, så att det besökaren trycker på berättas. Ljudknappen räknas inte. */
 document.addEventListener('click',e=>{if(e.isTrusted&&mode==='auto'&&!e.target.closest('#sound,#mode-auto,#mode-manual')){cancelAuto();setMode('manual')}},true);
 document.addEventListener('keydown',e=>{if(e.isTrusted&&mode==='auto'&&['ArrowLeft','ArrowRight'].includes(e.key)){cancelAuto();setMode('manual')}},true);
 autoBtn.addEventListener('click',()=>{if(mode==='auto'){cancelAuto();stop()}else startAuto()});
 manBtn.addEventListener('click',()=>{cancelAuto();setMode('manual');play(tabBar)});
-soundBtn.addEventListener('click',()=>{soundOn=!soundOn;if(player)player.muted=!soundOn;soundBtn.setAttribute('aria-pressed',String(soundOn));soundBtn.textContent=soundOn?'🔊 Ljud på':'🔇 Ljud av';if(active&&player&&!player.paused){const c=clip(active);if(c)q(active).st.textContent='Spelar upp '+c.what+'.'+soundMsg()+capMsg()}});
+soundBtn.addEventListener('click',()=>{soundOn=!soundOn;if(player)player.muted=!soundOn;soundBtn.setAttribute('aria-pressed',String(soundOn));soundBtn.textContent=soundOn?'🔊 Ljud på':'🔇 Ljud av';if(active&&player&&!player.paused){const c=cur;if(c)q(active).st.textContent='Spelar upp '+c.what+'.'+soundMsg()+capMsg()}});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go);if(mode==='manual')play(tabBar)}));
 tabs.forEach((b,i)=>b.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else return;e.preventDefault();show(tabs[n].dataset.go);tabs[n].focus();if(mode==='manual')play(tabBar)}));
-document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{chooseAnswer(b.dataset.answer);if(mode==='manual')play(fbBar)}));
+document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{chooseAnswer(b.dataset.answer);if(mode==='manual')play(fbBar,ok=>{if(ok&&answer==='c'&&mode==='manual')play(fbBar,null,END)})}));
 document.getElementById('copy-prompt').addEventListener('click',async()=>{const t=document.querySelector('textarea');try{await navigator.clipboard.writeText(t.value);document.getElementById('copy-status').textContent=' Kopierad.'}catch{t.focus();t.select();document.getElementById('copy-status').textContent=' Markera och kopiera med Ctrl+C.'}});
 document.getElementById('restart').addEventListener('click',()=>{resetDemo();if(mode==='manual')play(tabBar)});
 review.addEventListener('toggle',()=>{revBar.hidden=!review.open;if(!review.open&&active===revBar)stop();else if(review.open&&mode==='manual')play(revBar)});
