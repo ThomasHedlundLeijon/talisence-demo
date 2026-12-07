@@ -1,19 +1,26 @@
 # Röst och inställningar för berättarljudet
 
-Alla ljudfiler i `audio/` är genererade med samma röst, modell och inställningar i ElevenLabs (Text to Speech), 2026-12-07.
+Alla åtta ljudfiler i `audio/` är genererade med samma röst, modell och inställningar i ElevenLabs (Text to Speech), 2026-12-07.
 
 | Inställning | Värde |
 | --- | --- |
 | Röst | Sanna Hartfield – Calm and Soothing (ElevenLabs röstbibliotek) |
-| Modell | Eleven Multilingual v2 |
-| Hastighet | 0,93 |
+| Modell | Eleven v4 |
 | Stabilitet | 50 % |
 | Likhet | 75 % |
-| Stilöverdrift | 35 % |
-| Högtalarförstärkning | På |
 | Språk | Auto (texten är svensk) |
 | Format | MP3, 44,1 kHz, 128 kbps |
 | Version som används | Generation 1 av två för varje text |
+| Uppspelning i demon | Normal hastighet (1,0). Spelaren ändrar inte takten. |
+
+Eleven v4 har ingen hastighetsreglering. Takten är modellens egen, cirka 13–14 tecken per sekund i alla klipp.
+
+## Hur valet gjordes
+
+1. Först genererades alla klipp med Eleven Multilingual v2 i röstägarens rekommenderade inställningar (hastighet 0,93, stabilitet 50 %, likhet 75 %, stil 35 %).
+2. Thomas lyssnade och bad om högre takt, flytande och naturligare språk och ett annat uttal av TaliSence, AI och HR. Manusen skrevs om för bättre flyt, med samma fakta, och uttalsstödet ändrades.
+3. Ett nytt prov av Resultat genererades med Multilingual v2 i hastighet 1,20. Thomas genererade parallellt samma text med Eleven v4 och godkände den: "kör den du körde nu för all – den var perfekt".
+4. Alla åtta klipp genererades därefter med Eleven v4 och samma inställningar. Resultat är exakt det klipp Thomas godkände.
 
 ## Varför den här rösten
 
@@ -22,21 +29,14 @@ Alla ljudfiler i `audio/` är genererade med samma röst, modell och inställnin
 - Väl beprövad: rösten har cirka 58 600 användare i röstbiblioteket.
 - Ingen röstkloning. Rösten är hämtad ur ElevenLabs offentliga röstbibliotek.
 
-Hastighet, stabilitet, likhet och stil är röstägarens rekommenderade värden. De laddades när rösten valdes och behölls oförändrade.
-
-## Varför Multilingual v2
-
-ElevenLabs beskriver Multilingual v2 som den mest konsekventa modellen, med högst likhet med talaren, avsedd för voice-over och ljudböcker.
-Eleven v3 och v4 är byggda för uttrycksfulla scener med ljudtaggar och passar sämre för en lugn, jämn pedagogisk uppläsning.
-
 ## Uttal
 
 Se tabellen i `audio/manus/README.md`. Texten som skickades till ElevenLabs finns ordagrant i `audio/tts/<id>.txt`.
-Uttalet har bedömts av en människa som lyssnade på ett kort prov före generering. Claude kan inte själv bedöma ljud.
+Uttal och takt har bedömts av Thomas genom lyssning. Claude kan inte själv bedöma ljud.
 
 ## Kostnad
 
-Cirka 4 900 krediter av kontots befintliga krediter (prov plus åtta klipp). Inget köp, ingen prenumeration och ingen automatisk påfyllning.
+Kontot hade 363 000 krediter före arbetet och 351 101 efteråt, alltså knappt 12 000 krediter av befintliga krediter. Det omfattar alla prov och båda omgångarna. Inget köp, ingen prenumeration och ingen automatisk påfyllning.
 
 ## Ingen nyckel i repot
 

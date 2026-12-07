@@ -5,4 +5,4 @@
 
 ---
 
-Rätt. Datumet saknar stöd, och chefen har inte godkänt än.
+Rätt. Datumet saknar stöd och chefen har inte godkänt än.

@@ -11,11 +11,11 @@ const outDir = join(root, 'audio', 'tts');
 
 // Uttalsstöd. Ordningen spelar roll: längre mönster först.
 export const PRONUNCIATION = [
-  [/TaliSence/g, 'Talisens'],
-  [/\bAI\b/g, 'A-I'],
+  [/TaliSence/g, 'Tallisens'],
+  [/\bAI\b/g, 'A.I'],
   [/\bIT:s\b/g, 'I-T:s'],
   [/\bIT\b/g, 'I-T'],
-  [/\bHR\b/g, 'H-R'],
+  [/\bHR\b/g, 'Hå err'],
 ];
 
 export function spokenText(id) {

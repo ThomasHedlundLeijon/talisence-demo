@@ -39,9 +39,9 @@ Synliga namn ändras aldrig. Uttalsstödet läggs bara på texten som skickas ti
 
 | Skrivs | Skickas till talsyntesen som | Avsikt |
 | --- | --- | --- |
-| TaliSence | Talisens | Uttalas som ett svenskt ord. |
-| AI | A-I | Bokstaveras på svenska ("a-i"), inte som engelska "ej-aj". |
-| HR | H-R | Bokstaveras på svenska ("hå-är"). |
+| TaliSence | Tallisens | Uttalas "tallisens", enligt Thomas önskemål 2026-12-07. |
+| AI | A.I | Bokstaveras på svenska ("a-i"), inte som engelska "ej-aj". |
+| HR | Hå err | Uttalas "hå err" genomgående, även i HR-chef, enligt Thomas önskemål 2026-12-07. |
 | IT, IT:s | I-T, I-T:s | Bokstaveras på svenska ("i-te"). |
 | Capability Check | Capability Check | Produktnamnet är engelskt och läses på engelska. |
 
