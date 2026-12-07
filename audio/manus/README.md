@@ -15,6 +15,7 @@ Filerna laddas först när besökaren själv startar en uppläsning. Ingenting s
 | Återkoppling på svar A | `visa-svar-a.md` | `audio/visa-svar-a.mp3` | `audio/visa-svar-a.vtt` |
 | Återkoppling på svar B | `visa-svar-b.md` | `audio/visa-svar-b.mp3` | `audio/visa-svar-b.vtt` |
 | Återkoppling på svar C | `visa-svar-c.md` | `audio/visa-svar-c.mp3` | `audio/visa-svar-c.vtt` |
+| Avslutning, sist i den automatiska demon och efter rätt svar C | `avslut.md` | `audio/avslut.mp3` | `audio/avslut.vtt` |
 
 Sökvägarna är relativa, utan inledande `/`, så att de fungerar på GitHub Pages under `/talisence-demo/`.
 

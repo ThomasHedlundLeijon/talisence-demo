@@ -1,6 +1,6 @@
 # Röst och inställningar för berättarljudet
 
-Alla åtta ljudfiler i `audio/` är genererade med samma röst, modell och inställningar i ElevenLabs (Text to Speech), 2026-12-07.
+Alla nio ljudfiler i `audio/` är genererade med samma röst, modell och inställningar i ElevenLabs (Text to Speech), 2026-12-07.
 
 | Inställning | Värde |
 | --- | --- |
@@ -22,6 +22,7 @@ Eleven v4 har ingen hastighetsreglering. Takten är modellens egen, cirka 13–1
 3. Ett nytt prov av Resultat genererades med Multilingual v2 i hastighet 1,20. Thomas genererade parallellt samma text med Eleven v4 och godkände den: "kör den du körde nu för all – den var perfekt".
 4. Alla åtta klipp genererades därefter med Eleven v4 och samma inställningar. Resultat är exakt det klipp Thomas godkände.
 5. Den 7 december 2026 klipptes två meningar bort ur `visa.mp3` om en muntlig följdfråga, eftersom alla frågor i kursen är flervalsfrågor. Klippet gjordes i tystnaden mellan meningarna i den godkända v4-inspelningen. Ingen ny generering och inga krediter användes.
+6. Den 7 december 2026 lades avslutningen `avslut.mp3` till ("Tack för att du följde Saras lärväg. Tveka inte att höra av dig till TaliSence …"), på Thomas begäran. Den genererades med exakt samma röst, modell (Eleven v4) och inställningar på samma konto. Generation 1 används. Det kostade cirka 165 krediter av befintliga krediter.
 
 ## Varför den här rösten
 
