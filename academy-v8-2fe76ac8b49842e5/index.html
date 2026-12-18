@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teach AI on your terms. — TaliSence Academy (prototype · pre-launch concept)</title>
+<meta name="description" content="TaliSence Academy is a planned Swedish, global postgraduate academy in applied AI. Join the Founding Educators: set your own rate, keep your independence. Pre-launch concept.">
+<meta property="og:title" content="Teach AI on your terms. — TaliSence Academy">
+<meta property="og:description" content="A pre-launch concept for a Swedish, global postgraduate AI academy. Founding Educators set their own rate and availability.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#DCEFE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310261D'/%3E%3Cpath d='M6 21c5-12 9 6 13-4s5-6 7-8' fill='none' stroke='%23C9EC55' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M6 15c5-8 9 8 13-1s5-4 7-5' fill='none' stroke='%2353C7A1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root,html.dark,body.dark{
+  color-scheme:light;
+  --ivory:#F6F1E6;--paper:#FCFAF4;--ink:#10261D;--ink2:#293F35;--ink3:#43584D;--acc:#064F40;
+  --jade:#0B7A5E;--jade-d:#075E48;--jade-l:#53C7A1;--lime:#C9EC55;--lime-d:#B4DB36;
+  --mint:#DCEFE3;--mint2:#C9E6D6;--line:rgba(16,38,29,.14);--line2:rgba(16,38,29,.08);
+  --warn:#9A4A16;--warn-bg:#FBEBDD;--ok-bg:#E2F3E7;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --r:18px;--sh:0 1px 0 rgba(16,38,29,.04),0 18px 40px -22px rgba(16,38,29,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:112px}
+html,html.dark,body,body.dark{background:var(--ivory);color:var(--ink)}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2.5px solid var(--jade);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+
+/* strip + nav */
+.strip{background:var(--ink);color:#EAF3EC;font-size:13px;line-height:1.4}
+.strip .wrap{display:flex;gap:10px;align-items:center;padding-block:8px}
+.strip b{color:var(--lime);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px;white-space:nowrap;border:1px solid rgba(201,236,85,.5);border-radius:99px;padding:2px 9px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,241,230,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line2)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:30px;height:30px}
+.brand span i{font-family:var(--serif);font-weight:400;color:var(--acc)}
+.proto{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);background:var(--warn-bg);border:1px solid rgba(154,74,22,.25);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.links{display:flex}
+.links a{flex:none;text-decoration:none;font-size:13.5px;color:var(--ink2);padding:6px 11px;border-radius:99px;white-space:nowrap;transition:background .2s,color .2s}
+.links a:hover,.links a.on{background:rgba(11,122,94,.1);color:var(--ink)}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:2px;background:var(--paper)}
+.lang button{border:0;background:none;font-size:12.5px;font-weight:600;letter-spacing:.04em;padding:5px 10px;border-radius:99px;color:var(--ink3);min-height:30px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--ivory)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:36px;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:var(--paper);font-size:13px;font-weight:500}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn .ic{width:17px;height:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:var(--ivory);font-weight:600;font-size:15.5px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;text-align:center;line-height:1.2}
+.btn:hover{background:var(--jade-d);border-color:var(--jade-d);transform:translateY(-1px);box-shadow:0 12px 24px -14px rgba(7,94,72,.8)}
+.btn .ic{transition:transform .2s}.btn:hover .ic{transform:translateX(3px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:rgba(16,38,29,.06);border-color:var(--ink);box-shadow:none}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.lime:hover{background:var(--lime-d);border-color:var(--lime-d)}
+.btn.sm{min-height:38px;padding:0 16px;font-size:13.5px}
+.share-pop{position:absolute;right:clamp(18px,4vw,40px);top:62px;width:min(380px,calc(100vw - 36px));background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:14px;font-size:13.5px}
+.share-pop input{width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--mono);font-size:12.5px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#E1F2E8 0%,#D2EBDC 100%);border-bottom:1px solid var(--line2)}
+.hero-art{position:absolute;top:0;right:0;width:58%;height:100%;pointer-events:none}
+.hero-art svg{width:100%;height:100%}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(48px,7vw,92px) clamp(56px,8vw,104px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.04em;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.7);border:1px solid var(--line);color:var(--ink)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--lime-d);box-shadow:0 0 0 3px rgba(180,219,54,.3)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.7rem,6.6vw,5.5rem);line-height:.98;letter-spacing:-.025em;margin-top:20px;text-wrap:balance}
+h1 em{color:var(--acc);display:block}
+html[lang=sv] h1{font-size:clamp(2.2rem,4.5vw,3.9rem);line-height:1.04}
+.hsub{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.3;color:var(--acc);max-width:26em;text-wrap:balance}
+.hsub:empty{display:none}
+.hsub+.lede{margin-top:16px}
+.lede{margin-top:24px;font-size:clamp(1.02rem,1.5vw,1.2rem);line-height:1.55;color:var(--ink2);max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;padding:0;list-style:none;font-size:14px;color:var(--ink2)}
+.facts li{display:flex;align-items:center;gap:7px}
+.facts .ic{width:17px;height:17px;color:var(--acc)}
+.hero-ui{position:relative;max-width:440px;width:100%;margin-inline:auto;padding-bottom:84px}
+.mock{background:rgba(252,250,244,.94);border:1px solid rgba(16,38,29,.16);border-radius:20px;box-shadow:0 30px 60px -30px rgba(16,38,29,.55),0 2px 0 rgba(255,255,255,.7) inset;overflow:hidden;animation:floaty 9s ease-in-out infinite}
+.mock-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line2);font-size:12.5px;font-weight:600}
+.mock-h .live{width:8px;height:8px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 0 rgba(11,122,94,.5);animation:pulse 2.4s infinite}
+.mock-h .tag{margin-left:auto;font-weight:500;font-size:11px;color:var(--ink3);border:1px dashed var(--line);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.mock-b{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;padding:12px}
+.wb{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:8px;position:relative;min-height:150px}
+.wb small,.tile small,.nb small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.tiles{display:grid;gap:8px}
+.tile{border-radius:12px;background:linear-gradient(160deg,#1B3A2E,#10261D);color:#DCEFE3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 4px;min-height:70px}
+.tile span{width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:12px}
+.tile:nth-child(2) span{background:var(--jade-l)}
+.tile small{color:#B9D3C4}
+.nb{grid-column:1/-1;background:var(--ink);border-radius:12px;padding:10px 12px;color:#DCEFE3;font-family:var(--mono);font-size:11.5px;line-height:1.6;overflow:hidden}
+.nb small{color:#8FB3A1;font-family:var(--sans);display:block;margin-bottom:3px}
+.nb .k{color:var(--lime)}.nb .c{color:#7FA291}
+.chip{position:absolute;left:-18px;bottom:0;background:var(--ink);color:var(--ivory);border-radius:16px;padding:11px 13px;font-size:12px;box-shadow:0 20px 34px -20px rgba(16,38,29,.8);animation:floaty 7s ease-in-out -2s infinite;max-width:250px}
+.chip b{display:block;font-size:12.5px}
+.chip .row{display:flex;gap:6px;margin-top:8px}
+.chip .row span{flex:1;text-align:center;padding:4px 8px;border-radius:99px;font-weight:600;font-size:11.5px;border:1px solid rgba(255,255,255,.3)}
+.chip .row span:first-child{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.mock-note{position:absolute;right:0;bottom:4px;font-size:11px;color:var(--ink2);background:rgba(255,255,255,.6);padding:2px 8px;border-radius:99px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(11,122,94,.5)}70%,100%{box-shadow:0 0 0 8px rgba(11,122,94,0)}}
+
+/* sections */
+section{padding-block:clamp(60px,9vw,116px)}
+.alt{background:var(--paper);border-block:1px solid var(--line2)}
+section.academy-night{background:var(--ink);color:#E9F1EA}
+.sec-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,4vw,56px);align-items:end;margin-bottom:clamp(30px,5vw,56px)}
+.num{font-family:var(--serif);font-style:italic;color:var(--acc);font-size:1.05rem;margin-right:6px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.3vw,3.5rem);line-height:1.04;letter-spacing:-.02em;margin-top:14px;text-wrap:balance}
+h2 em{color:var(--acc)}
+section.academy-night h2{color:#fff}section.academy-night h2 em,section.academy-night .eyebrow,section.academy-night .num{color:var(--lime)}
+.sec-h p{color:var(--ink2);font-size:1.05rem;max-width:34em}
+section.academy-night .sec-h p{color:#C9DDD1}
+h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.2;letter-spacing:-.01em}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.alt .card{background:var(--ivory)}
+.card .ib{width:44px;height:44px;border-radius:13px;background:var(--mint);color:var(--acc);display:grid;place-items:center;margin-bottom:16px}
+.card .ib .ic{width:22px;height:22px}
+.card p{color:var(--ink2);font-size:15px;margin-top:8px}
+.note{font-size:13px;color:var(--ink3);line-height:1.5}
+.label{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.tagx{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:99px;background:var(--warn-bg);color:var(--warn);border:1px solid rgba(154,74,22,.2)}
+
+/* simulator */
+.sim{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--paper);box-shadow:var(--sh)}
+.sim-l{padding:clamp(22px,3.5vw,40px)}
+.sim-r{padding:clamp(22px,3.5vw,40px);background:var(--ink);color:#E9F1EA;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
+.sim-r::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(201,236,85,.25);box-shadow:0 0 0 30px rgba(201,236,85,.05),0 0 0 70px rgba(201,236,85,.03)}
+.field{margin-top:26px}
+.field-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.field-h label{font-weight:600;font-size:15px}
+.field-h output{font-family:var(--serif);font-size:1.5rem;white-space:nowrap}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--jade) var(--p,50%),rgba(16,38,29,.16) var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(16,38,29,.16)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--jade)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);margin-top:-10px;box-shadow:0 4px 10px -4px rgba(16,38,29,.6)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--lime);border:2px solid var(--ink)}
+.big{font-family:var(--serif);font-size:clamp(2.8rem,6vw,4.4rem);line-height:1;letter-spacing:-.02em;color:var(--lime);font-variant-numeric:tabular-nums}
+.big small{font-size:.32em;color:#B9CFC2;font-family:var(--sans);letter-spacing:0;margin-left:6px}
+.sim-r .label{color:#9DBBAA}
+.sim-r .calc{font-size:14px;color:#C9DDD1}
+.zeros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;position:relative;z-index:1}
+.zero{border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px}
+.zero b{font-family:var(--serif);font-weight:400;font-size:1.9rem;display:block;line-height:1.1}
+.zero strong{display:block;font-size:13.5px;margin-top:4px}
+.zero span{display:block;font-size:12.5px;color:#A9C4B5;margin-top:4px;line-height:1.45}
+.sim-r .note{color:#8FAF9E;position:relative;z-index:1}
+
+/* journey */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.steps button{width:100%;height:100%;text-align:left;border:1px solid var(--line);background:var(--ivory);border-radius:16px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,background .2s,transform .2s}
+.steps button:hover{border-color:var(--ink)}
+.steps button i{font-family:var(--serif);font-size:1.3rem;color:var(--acc);line-height:1}
+.steps button span{font-weight:600;font-size:14px;line-height:1.25}
+.steps button[aria-selected=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.steps button[aria-selected=true] i{color:var(--lime)}
+.step-d{margin-top:12px;border:1px solid var(--line);border-radius:22px;background:var(--ivory);padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(18px,3vw,40px);align-items:start}
+.step-d p{color:var(--ink2);margin-top:10px}
+.role{margin-top:16px;display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:12px 14px;border-radius:14px;background:var(--mint)}
+.role .ic{color:var(--acc);margin-top:1px}
+.kind{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.xtra{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px}
+.xtra ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.xtra li{display:flex;gap:9px;align-items:flex-start;color:var(--ink2)}
+.xtra li .ic{width:17px;height:17px;color:var(--acc);margin-top:2px}
+.rub{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.rub th,.rub td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line2);vertical-align:top}
+.rub th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.rec{border:1.5px solid var(--ink);border-radius:14px;padding:16px;background:#fff;position:relative}
+.rec h4{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin-top:6px}
+.rec dl{margin:12px 0 0;display:grid;gap:6px;font-size:13px}
+.rec dt{color:var(--ink3);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.rec dd{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;margin-top:16px}
+.panel{border:1px solid var(--line);border-radius:22px;background:var(--ivory);padding:clamp(20px,3vw,32px)}
+.q{font-family:var(--serif);font-size:1.22rem;line-height:1.35;margin-top:12px}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opts button{text-align:left;display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.4;transition:border-color .2s,background .2s}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button b{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px}
+.opts button.right{background:var(--ok-bg);border-color:var(--jade)}
+.opts button.right b{background:var(--jade);color:#fff;border-color:var(--jade)}
+.opts button.wrong{background:var(--warn-bg);border-color:var(--warn)}
+.opts button:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:14px;padding:14px;border-radius:14px;font-size:14.5px;background:var(--ok-bg);border:1px solid rgba(11,122,94,.3)}
+.fb.bad{background:var(--warn-bg);border-color:rgba(154,74,22,.3)}
+.fb b{display:block;margin-bottom:3px}
+.fb .btn{margin-top:12px}
+.browser{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
+.b-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#EFEADF;border-bottom:1px solid var(--line2)}
+.b-bar i{width:9px;height:9px;border-radius:50%;background:rgba(16,38,29,.2)}
+.b-bar span{margin-left:8px;flex:1;min-width:0;background:#fff;border-radius:99px;padding:3px 12px;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-tabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line2);overflow-x:auto}
+.b-tabs button{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:none;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.b-tabs button .ic{width:16px;height:16px}
+.b-tabs button[aria-selected=true]{background:var(--ink);color:var(--ivory)}
+.b-main{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:10px;padding:10px;background:#FAF8F2}
+.b-stage{background:#fff;border:1px solid var(--line2);border-radius:12px;min-height:236px;padding:10px;overflow:hidden}
+.b-stage svg{width:100%;height:auto}
+.b-stage pre{margin:0;font-family:var(--mono);font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.cell{border:1px solid var(--line2);border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#FBFAF6}
+.cell.out{background:var(--ink);color:#DCEFE3;border-color:var(--ink)}
+.cell .k{color:var(--acc);font-weight:600}.cell.out .k{color:var(--lime)}
+.vid{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:100%}
+.vid .tile{min-height:214px}.vid .tile span{width:54px;height:54px;font-size:18px}
+.b-main .tiles .tile{min-height:76px}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.subs button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 15px;font-size:14px;font-weight:500;min-height:42px;transition:all .2s}
+.subs button:hover{border-color:var(--ink)}
+.subs button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#fff}
+.proj{margin-top:16px;display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:16px;background:var(--mint);border:1px solid rgba(11,122,94,.18)}
+.proj .ib{width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--lime);display:grid;place-items:center;flex:none}
+.proj p{font-family:var(--serif);font-size:1.2rem;line-height:1.35;margin-top:3px}
+
+/* price builder */
+.pb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px;align-items:start}
+.pb-l{display:grid;gap:14px}
+.blk{border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:clamp(18px,2.6vw,28px)}
+.blk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.blk-h p{font-size:14px;color:var(--ink2);flex-basis:100%;margin-top:4px}
+.base{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--mint);border:1px solid rgba(11,122,94,.2)}
+.base b{font-family:var(--serif);font-weight:400;font-size:1.5rem;white-space:nowrap}
+.ogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.ogrid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt-b{display:flex;flex-direction:column;gap:3px;height:100%;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--ivory);transition:all .18s}
+.opt:hover .opt-b{border-color:var(--ink)}
+.opt input:checked+.opt-b{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.opt input:focus-visible+.opt-b{outline:2.5px solid var(--jade);outline-offset:3px}
+.opt-b strong{font-size:14.5px;line-height:1.2}
+.opt-b small{font-size:12.5px;color:var(--ink2);line-height:1.35}
+.opt input:checked+.opt-b small{color:#DDEADF}
+.opt-b em{font-size:1.2rem;margin-top:auto;padding-top:8px;font-style:normal;white-space:nowrap}
+.opt input:checked+.opt-b em{color:var(--lime)}
+.fine{margin-top:12px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:flex-start}
+.fine .ic{width:16px;height:16px;margin-top:2px;color:var(--acc)}
+/*sum*/.sum{position:sticky;top:112px;border-radius:24px;background:var(--ink);color:#E9F1EA;padding:clamp(20px,2.6vw,28px);box-shadow:var(--sh)}
+.sum h3{color:#fff}
+.sum dl{margin:16px 0 0}
+.sum .ln{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14.5px}
+.sum dt{color:#B9CFC2}.sum dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .tot{border-bottom:0;padding-top:16px;align-items:baseline}
+.sum .tot dt{color:#fff;font-weight:600}
+.sum .tot dd{font-family:var(--serif);font-size:2.2rem;color:var(--lime);line-height:1}
+.teach{margin-top:14px;border-radius:16px;background:rgba(201,236,85,.12);border:1px solid rgba(201,236,85,.35);padding:14px}
+.teach .ln{border:0;padding:0;align-items:baseline}
+.teach dd{font-family:var(--serif);font-size:1.6rem;color:#fff}
+.teach p{font-size:12.5px;color:#B9CFC2;margin-top:6px}
+.nobuy{margin-top:14px;display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#C9DDD1;border:1px dashed rgba(255,255,255,.3);border-radius:14px;padding:12px}
+.nobuy .ic{width:17px;height:17px;color:var(--lime);margin-top:1px}
+.formula{font-family:var(--mono);font-size:12px;color:#A9C4B5;margin-top:12px;line-height:1.6;word-break:break-word}
+
+/* paid */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{counter-increment:f;border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:20px;position:relative}
+.flow li::before{content:counter(f,decimal-leading-zero);font-family:var(--serif);font-style:italic;color:var(--lime);font-size:1.1rem}
+.flow h3{color:#fff;margin-top:10px;font-size:1.3rem}
+.flow p{font-size:14.5px;color:#B9CFC2;margin-top:8px}
+.warnline{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#D6E5DB;border:1px dashed rgba(255,255,255,.3);border-radius:14px;padding:13px 15px}
+.warnline .ic{color:var(--lime);margin-top:2px}
+.cols{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(18px,3vw,44px);margin-top:clamp(34px,5vw,60px)}
+.cols h3{color:#fff;font-size:1.7rem}
+.rules{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
+.rules li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#C9DDD1}
+.rules li b{color:#fff;display:block}
+.rules .ic{color:var(--lime);margin-top:3px}
+details{border-bottom:1px solid rgba(255,255,255,.16)}
+details:first-of-type{border-top:1px solid rgba(255,255,255,.16)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 2px;font-family:var(--serif);font-size:1.25rem;color:#fff}
+summary::-webkit-details-marker{display:none}
+summary .ic{color:var(--lime);transition:transform .25s}
+details[open] summary .ic{transform:rotate(45deg)}
+details p{padding:0 2px 18px;color:#C9DDD1;font-size:15px;max-width:44em}
+
+/* form */
+.apply{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,60px);align-items:start}
+.apply .lead{color:var(--ink2);font-size:1.05rem;margin-top:16px}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:14.5px;color:var(--ink2)}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks .ic{color:var(--acc);margin-top:2px}
+form{border:1px solid var(--line);border-radius:26px;background:var(--paper);padding:clamp(20px,3vw,36px);box-shadow:var(--sh)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-size:13.5px;font-weight:600;padding:0}
+.f label small,.f legend small{font-weight:400;color:var(--ink3)}
+.f input[type=text],.f input[type=email],.f input[type=url],.f select,.f textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2.5px solid var(--jade);outline-offset:1px;border-color:var(--jade)}
+.f [aria-invalid=true]{border-color:var(--warn);background:#FFF8F2}
+::placeholder{color:#51645A;opacity:1}
+fieldset{border:0;padding:0;margin:0}
+.cks{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.ck{position:relative}
+.ck input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ck span{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:99px;font-size:13.5px;background:#fff}
+.ck input:checked+span{background:var(--jade);border-color:var(--jade);color:#fff}
+.ck input:focus-visible+span{outline:2.5px solid var(--jade);outline-offset:2px}
+.agree{display:flex;gap:11px;align-items:flex-start;font-size:14.5px}
+.agree input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--jade);flex:none}
+.err{color:var(--warn);font-size:13px}
+.form-foot{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:22px}
+.form-foot .note{flex:1;min-width:220px}
+.prev{margin-top:22px;border-top:1px solid var(--line);padding-top:22px}
+.prev textarea{width:100%;min-height:270px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-family:var(--mono);font-size:13px;line-height:1.6;resize:vertical}
+.addr{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.addr input{flex:1;min-width:200px;min-height:46px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;font-family:var(--mono);font-size:14px}
+.prev-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.must{margin-top:14px;display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:14px;background:var(--warn-bg);border:1px solid rgba(154,74,22,.25);font-size:14px;color:#5E2E0E}
+.must .ic{margin-top:2px}
+
+footer{background:var(--ink);color:#B9CFC2;padding-block:44px;font-size:14px}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.ft a{color:#fff;text-underline-offset:3px}
+.ft .brand{color:#fff}.ft .brand span i{color:var(--lime)}
+.ft p{margin-top:12px;max-width:52em}
+.ft ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;text-align:right}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:80;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---- tabs, selection, investors, dashboard ---- */
+.tabs{border-top:1px solid var(--line2)}
+.nav .tabs .wrap{height:auto;gap:2px;padding-block:5px;overflow-x:auto;scrollbar-width:none;position:relative}
+.nav .tabs .wrap::-webkit-scrollbar{display:none}
+.links .sep{flex:none;width:1px;height:18px;background:var(--line);margin-inline:8px}
+.links a.inv{color:var(--acc);font-weight:600}
+.crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0;counter-reset:c}
+.crit li{counter-increment:c;display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--ivory)}
+.crit li::before{content:counter(c,decimal-leading-zero);font-family:var(--serif);font-style:italic;color:var(--acc);font-size:1.05rem;line-height:1.5}
+.crit b{display:block;font-size:15px}
+.crit li>span>span{display:block;font-size:14px;color:var(--ink2);margin-top:2px;line-height:1.45}
+.decide{margin-top:14px;border-radius:24px;background:var(--ink);color:#E9F1EA;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,44px);align-items:start}
+.decide .label{color:var(--lime)}
+.decide h3{color:#fff;font-size:clamp(1.4rem,2.4vw,1.9rem);margin-top:10px;line-height:1.25}
+.decide h3 em{color:var(--lime)}
+.decide ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:14.5px;color:#C9DDD1}
+.decide li{display:flex;gap:10px;align-items:flex-start}
+.decide li .ic{color:var(--lime);margin-top:2px}
+.mintbg{background:linear-gradient(180deg,#E8F4EC,#DCEFE3);border-block:1px solid var(--line2)}
+.notice{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--warn-bg);border:1px solid rgba(154,74,22,.25);font-size:14.5px;color:#5E2E0E;margin-bottom:16px}
+.notice .ic{margin-top:2px}
+section.academy-night .notice{background:rgba(201,236,85,.1);border:1px dashed rgba(201,236,85,.45);color:#E3EED6}
+section.academy-night .notice .ic{color:var(--lime)}
+.card .kick{display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.mk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--ivory)}
+.stat b{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1;color:var(--acc);display:block;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--ink2);margin-top:6px}
+.src{margin-top:14px;font-size:13px;color:var(--ink2)}
+.src a{color:var(--acc);font-weight:600;text-underline-offset:3px}
+.hyp{border:1.5px dashed var(--warn);background:#fff}
+.hyp .n{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;letter-spacing:-.02em;margin-top:12px;font-variant-numeric:tabular-nums}
+.hyp p{font-size:14.5px;color:var(--ink2);margin-top:10px}
+.hyp .eq{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--warn-bg);color:#5E2E0E;font-size:14px}
+.hyp .eq b{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+.roll{display:grid;gap:12px;margin-top:16px}
+.roll div{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 34px;gap:12px;align-items:center;font-size:14px}
+.roll i{display:block;height:10px;border-radius:99px;background:rgba(16,38,29,.1);overflow:hidden}
+.roll i u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--jade),var(--lime-d))}
+.roll b{font-family:var(--serif);font-weight:400;font-size:1.35rem;text-align:right}
+.roll small{display:block;color:var(--ink3);font-size:12px}
+.ask{margin-top:14px;border-radius:26px;background:var(--ink);color:#E9F1EA;padding:clamp(22px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(18px,3vw,44px);align-items:center}
+.ask .label{color:var(--lime)}
+.ask h3{color:#fff;font-size:clamp(1.5rem,2.6vw,2.1rem);margin-top:10px}
+.ask p{color:#C9DDD1;font-size:15px;margin-top:10px}
+.ask p a{color:#fff;text-underline-offset:3px}
+.ask .btn{margin-top:18px}
+.ask3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ask3 div{border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px}
+.ask3 b{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.6rem);color:var(--lime);line-height:1;display:block}
+.ask3 span{display:block;font-size:14px;color:#D6E5DB;margin-top:8px;line-height:1.4}
+#dashboard{border-bottom:1px solid rgba(255,255,255,.14)}
+.dash-c{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-bottom:14px}
+.dash-c>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dash-c .label{color:#9DBBAA}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:#C9DDD1;font-size:13.5px;font-weight:600;padding:0 14px;border-radius:99px;min-height:38px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+section.academy-night :focus-visible{outline-color:var(--lime)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi,.dcard{border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px;min-width:0;background:rgba(255,255,255,.02)}
+.kpi .label,.dcard .label{color:#9DBBAA}
+.kpi b{font-family:var(--serif);font-weight:400;font-size:clamp(1.3rem,2.2vw,1.9rem);color:#fff;display:block;line-height:1.15;margin-top:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi:first-child b{color:var(--lime)}
+.kpi span{display:block;font-size:12.5px;color:#A9C4B5;margin-top:4px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:10px;margin-top:10px}
+.dgrid.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dcard svg.chart{width:100%;height:auto;margin-top:8px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:#B9CFC2;margin-top:6px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:18px;height:0;border-top:2px dashed #7FA291}
+.leg i.s{border-top:3px solid var(--lime)}
+.gauges{display:grid;gap:14px;margin-top:10px}
+.gauge{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center}
+.gauge svg{width:112px;height:auto}
+.gauge strong{display:block;font-size:14px;color:#fff}
+.gauge span{display:block;font-size:12.5px;color:#A9C4B5;margin-top:3px;line-height:1.45}
+.gauge span.over{color:#F3C9A5}
+.tw{overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch}
+.dt{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{padding:10px 8px;text-align:right;border-bottom:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.dt th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#9DBBAA;font-weight:600;white-space:normal;vertical-align:bottom}
+.dt th:first-child,.dt td:first-child{text-align:left}
+.dt tr.sel td{background:rgba(201,236,85,.1);color:#fff}
+.dt tfoot td{border-bottom:0;color:#fff;font-weight:600}
+.assume{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-size:13.5px;color:#C9DDD1}
+.assume li{display:flex;gap:9px;align-items:flex-start}
+.assume .ic{width:16px;height:16px;color:var(--lime);margin-top:3px}
+@media (max-width:1080px){.crit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.decide,.mk,.ask,.dgrid,.dgrid.half{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.crit,.assume{grid-template-columns:minmax(0,1fr)}.ask3{grid-template-columns:minmax(0,1fr)}.ask3 div{display:flex;align-items:center;gap:16px}.ask3 span{margin:0}.kpi{padding:14px}.kpi b{font-size:1.2rem}.stat{padding:11px}.seg button{padding:0 11px}.links a.inv{order:-2}.links .sep{order:-1}}
+
+@media (max-width:1080px){
+  .nav .btn{display:none}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ogrid.five{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero-in{grid-template-columns:minmax(0,1fr)}
+  .hero-art{width:100%;height:520px;max-height:55%;top:auto;bottom:0;opacity:.7;-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}
+  .hero .btn.ghost{background:rgba(252,250,244,.75)}
+  .hero-ui{margin-top:10px}
+  .sec-h,.sim,.step-d,.two,.pb,.cols,.apply{grid-template-columns:minmax(0,1fr)}
+  .sum{position:static}
+  .ogrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .strip span{font-size:12px}
+  .brand span b{display:none}
+  .nav .proto{display:none}
+  .share-t{display:none}
+  .grid4,.flow,.fg,.zeros{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ogrid,.ogrid.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta .btn{width:100%}
+  .chip{left:0}
+  .mock-b{grid-template-columns:minmax(0,1fr) 78px}
+  .b-main{grid-template-columns:minmax(0,1fr)}
+  .b-stage{min-height:0}
+  .b-tabs button{padding:6px 9px;font-size:12.5px}
+  .b-main .tiles{grid-template-columns:1fr 1fr}
+  .vid .tile{min-height:150px}
+  .ft{grid-template-columns:minmax(0,1fr)}.ft ul{text-align:left}
+  .form-foot .btn,.prev-act .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<style>
+body .hero .cta{margin:18px 0;display:flex;flex-wrap:wrap;gap:10px}body .hero h1{font-size:clamp(38px,5vw,68px);line-height:1.04}body .hero .lede{color:#244536}body .hero h1 em,body main section:not(.academy-night) h2 em{color:#116449}body .hero .facts{display:none}
+.v5{color:#102d23;line-height:1.55;font:normal 17px/1.6 system-ui,sans-serif;overflow-wrap:anywhere;scroll-margin-top:135px}
+.v5 *{box-sizing:border-box;min-width:0}.v5 h2,.v5 h3,.v5 p,.v5 label,.v5 b,.v5 a:not(.btn),.v5 small,.v5 strong{color:inherit}.v5 h2{font:normal clamp(34px,4vw,54px)/1.08 Georgia;margin:14px 0 24px;letter-spacing:-.03em}.v5 h3{font:bold 20px/1.3 system-ui;margin:16px 0 8px}.v5 p{font:inherit;margin:7px 0 16px}.v5 a:not(.btn){text-decoration:underline;text-underline-offset:4px}.v5 .pane,.v5.pane{padding:clamp(16px,3vw,34px);background:#eff7ef;border:1px solid #bfd4c6;border-radius:20px;margin-block:16px}.v5 .ink,.v5.ink{background:#102e24;color:#f8fff8}.v5 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:18px}.v5 .rail{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.v5 .rail>*{flex:1 1 124px;padding:13px;border-left:3px solid #38775c;background:#e5f1e7;color:#123729;border-radius:6px}.v5 .rail b{display:block}.v5 button,.v5 .go{display:inline-block;background:#153e30;color:white!important;border:1px solid #719585;border-radius:24px;padding:10px 17px;font:600 15px/1.4 system-ui;cursor:pointer;margin:4px 4px 4px 0;text-decoration:none!important}.v5 button:hover,.v5 button[aria-pressed=true],.v5 .go:hover,.v5.ink button,.v5 .ink button{color:#12291f!important;background:#d6f477}.v5 input:not([type=checkbox]),.v5 select,.v5 textarea{display:block;width:100%;font:inherit;padding:8px;color:#102d23;background:white;border:1px solid #628373;border-radius:8px;margin:4px 0 10px}.v5 input[type=range]{accent-color:#166047;padding:0}.v5 .row5{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #89aa9766;padding:8px 0}.v5 .row5 b{white-space:nowrap}.v5 details{padding:14px 0;border-bottom:1px solid #b1c6bb}.v5 summary{cursor:pointer;font-weight:bold}.v5 .bars{display:flex;gap:5px;align-items:end;margin:15px 0}.v5 .bars span{flex:1;background:linear-gradient(#b3da67 20%,#17624b 20%);text-align:center;padding:35px 0 6px;color:white;font-size:13px;border-radius:6px}.v5 .screen{border-radius:16px;background:#102e24;color:white;padding:18px}.v5 pre{white-space:pre-wrap;color:#dbfa86;background:#0a2019;padding:14px;border-radius:10px}.v5 progress{width:100%;accent-color:#286349}.v5 .screen b{color:#d9fc7e}.v5 table{width:100%;table-layout:fixed;border-collapse:collapse;font:inherit;color:inherit}.v5 td,.v5 th{vertical-align:top;text-align:left;padding:9px 5px;border-bottom:1px solid #96b1a3;font-size:clamp(13px,2vw,16px)}.v5 th:first-child{width:23%}.v5 svg{width:100%;display:block}.v5.wrap{padding-block:30px}.tag5{display:inline-block;font:700 12px/1.4 system-ui;background:#ffebbe;color:#664000;border-radius:30px;padding:6px 12px;margin:4px 0}.tag5.ok{background:#d3f6df;color:#104b31}.tag5.hyp{background:#ffe0dc;color:#812c22}.v5 small,.stat .src5{display:block;font:normal 14px/1.45 system-ui}.stat .src5 a{text-decoration:underline;color:inherit}.v5 [hidden]{display:none!important}.v5 :focus-visible{outline:3px solid #e08227;outline-offset:3px}.v5 .screen button{background:#def997;color:#183122!important}.v5 .screen .pane{color:#102d23}.v5 .screen .pane b{color:#102d23}body .academy-night p{color:#daeee4}body section:not(.academy-night) .lede{color:#284738}
+.hero-in{padding-block:36px!important}.hero .cta{position:relative;z-index:2}.v5 form,.v5 #wait5{scroll-margin-top:135px}.hero .v5{background:#e8f6eeed;padding:14px;border-radius:16px}.v5 .pane.ink{color:white}#receipt small{color:white}#modes .pane{color:#143629}#truth a{font-weight:600}body .hero .hsub{color:#134532}body .hero .lede{font-size:18px}body .hero .cta a{padding:12px 18px}</style><meta name="robots" content="noindex,nofollow"><style>
+#subjects6{display:block;scroll-margin-top:155px}.tools6{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:18px 0 12px;color:#14392b}.tools6 label{display:grid;gap:5px;flex:1 1 225px;min-width:0;font:600 15px/1.4 system-ui}.tools6 input,.tools6 select,.tools6 button{font:400 16px system-ui!important;background:#fff!important;color:#16392a!important;border:1px solid #799783!important;padding:10px 12px!important;border-radius:12px!important;min-width:0;max-width:100%;height:48px;width:100%}.tools6 button{width:auto;background:#e4f4e7!important;cursor:pointer}.tools6 output{flex-basis:100%;font-size:15px;line-height:1.55}.tools6~div [hidden],#f-subs .ck[hidden],#subs button[hidden]{display:none!important}#subs,#f-subs{max-height:298px;overflow:auto;padding:5px;align-content:flex-start}#subs button,#f-subs .ck span{white-space:normal;min-height:44px;padding-block:8px;line-height:1.35}#subs button[aria-pressed=true],#f-subs input:checked+span{background:#123a2d;color:white}#actions6,#chosen6{margin-block:18px;line-height:1.6;color:#173b2e}#chosen6{font-weight:600}#f-subs .ck{max-width:100%}#b6tools{background:#ecf6ed;padding:14px;border-radius:16px}#b6tools label{color:#14392b}.f.full{min-width:0}
+</style><style>
+#f-subs,#subs{max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:9px;padding:3px}
+#b6tools,#a6tools{scroll-margin-top:155px}
+#f-subs .g7,#subs .g7{grid-column:1/-1;color:#154633;font:650 18px/1.35 system-ui;margin:16px 0 3px;padding-bottom:7px;border-bottom:1px solid #b1c8b9}
+#subs button,#f-subs .ck span{border-radius:13px;width:100%;height:100%;text-align:left;background:#fff;color:#152f26;border:1px solid #98afa1;font:500 15px/1.4 system-ui;padding:11px 14px;min-height:48px}
+#f-subs .ck span:before{content:'+';font:bold 19px system-ui;margin-right:10px}
+#f-subs .ck input:checked+span:before{content:'✓'}
+#f-subs .ck input:checked+span,#subs button[aria-pressed=true]{color:white;background:#143f30}
+#f-subs .ck span:hover,#subs button:hover{border-color:#104733}
+#f-subs .ck[hidden],#subs button[hidden]{display:none}
+#f-subs .ck{margin:0;min-width:0}
+</style><style>body{color-scheme:light}
+#pilot details{background:#fffef9;color:#203e34;border:1px solid #93ad9e;border-radius:16px;margin:12px 0;padding:0 22px 18px;font:400 17px/1.65 system-ui}
+#pilot details:not([open]){padding-bottom:0}
+#pilot details summary{color:#102d23;font:650 clamp(17px,2vw,21px)/1.4 system-ui;padding:20px 0;gap:14px}
+#pilot details summary::after{content:"+";display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#164a39;color:#fff;font:500 24px/1 system-ui}
+#pilot details[open] summary::after{content:"−"}
+#pilot details[open]{background:#e2f2e8;border-color:#487361}
+#pilot summary:hover{color:#125540;text-decoration:underline;text-underline-offset:4px}
+#pilot summary:focus-visible{outline:3px solid #11604a;outline-offset:3px}
+.tile{background-color:#10261d}.tile small{color:white;font-size:14px}
+.v5 .bars span{background-color:#17624b;color:white;font-size:14px}
+body .b-bar span,.mock-h .tag,.kpi b{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.45}
+.mock-h{flex-wrap:wrap}
+body .b-bar span,.mock-h .tag,.mock-note,.label,.kpi span,.stat span,.dt th{font-size:14px}
+.stat,.kpi,.dcard,.label,.v5 td,.v5 th{overflow-wrap:anywhere;hyphens:auto}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+body .stat .src5{color:#284939;margin-top:8px}
+body .stat b{color:#10543e}
+body .academy-night :is(.label,.kpi span,.dt th){color:#e1f3eb}
+body .academy-night :is(input,textarea,select):not([type=range]){color:#132d24;background:white}
+body .nav .tabs .wrap{flex-wrap:wrap;overflow:visible}
+body .links a{font-size:14px;white-space:normal}
+body .nav{background:#faf7ed}
+@media(max-width:1150px){body .nav{position:relative}body .nav .tabs .wrap{justify-content:flex-start}body .links .sep{display:none}}
+@media(max-width:600px){body .links a{padding:6px 8px}body .nav>.wrap{flex-wrap:wrap;height:auto;min-height:56px;padding-block:8px}#pilot details{padding-inline:16px}.v5 .row5{flex-wrap:wrap}.v5 .row5 b{white-space:normal}.v5 table th,.v5 table td{font-size:14px}.mock-b{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:1fr 1fr}.kpi .label{letter-spacing:.04em}}
+body .opt-b em{white-space:normal;overflow-wrap:anywhere;line-height:1.35}body .opt-b small{font-size:14px}body div:has(>label.opt){grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr))}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-4 4 4M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/><circle cx="12" cy="12" r="2.2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13h18"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.500-7.500-5-7.500-9.500V6L12 3z"/><path d="M8.800 12l2.300 2.300 4.200-4.600"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18M7 15h4"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.500 9.500L12 4l8.500 5.500M5 9.500h14M6.500 10v7M10.200 10v7M13.800 10v7M17.500 10v7M4 20h16M5 17h14"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.600 2.400 3.800 5.200 3.800 8.500s-1.200 6.100-3.800 8.500c-2.600-2.400-3.800-5.200-3.800-8.500S9.400 5.900 12 3.500z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2.500"/><path d="M15.500 8.500V6A2 2 0 0 0 13.500 4H6a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h2.500"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3.500 7.500l8.500 6 8.500-6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6.500" width="12.500" height="11" rx="2.500"/><path d="M15.500 10.500l5.500-3v9l-5.500-3"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M7 13l3-3 2.500 2 4-4.500M9 20l3-3.500 3 3.500"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8.500 7.500L4 12l4.500 4.500M15.500 7.500L20 12l-4.500 4.500M13.500 5l-3 14"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.800v.2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M4.500 4.500v4h4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.700"/><path d="M4.500 20c1-3.700 3.800-5.500 7.500-5.500s6.500 1.800 7.500 5.500"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.500 21V4M5.500 5h11l-2 3.500 2 3.500h-11"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+<symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#10261D" stroke="none"/><path d="M6 21c5-12 9 6 13-4s5-6 7-8" fill="none" stroke="#C9EC55" stroke-width="2.400" stroke-linecap="round"/><path d="M6 15c5-8 9 8 13-1s5-4 7-5" fill="none" stroke="#53C7A1" stroke-width="1.600" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<a class="sr" href="#main" data-i="skip">Skip to content</a>
+<div class="strip"><div class="wrap"><b data-i="strip_b">Prototype</b><span data-i="strip_t">Pre-launch concept. Nothing on this page is for sale yet. Prices, features and terms are indicative and may change.</span></div></div>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" data-ia="aria-label:brand_al" aria-label="TaliSence Academy, to top"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>TaliSence <i>Academy</i></span></a>
+    <span class="proto" data-i="proto">Prototype</span>
+    <div class="tools">
+      <div class="lang" role="group" data-ia="aria-label:lang_al" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" data-lang="sv" aria-pressed="false" aria-label="Svenska">SV</button>
+      </div>
+      <button type="button" class="icon-btn" id="share" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span class="share-t" data-i="share">Share</span><span class="sr" data-i="share_sr">Copy link to this page</span></button>
+      <a class="btn sm" href="#apply" data-i="n_cta">Join Founding Educators</a>
+    </div>
+  </div>
+  <div class="share-pop" id="share-pop" hidden>
+    <span data-i="share_fb">Copying isn’t available here. Select the link and copy it:</span>
+    <input id="share-url" readonly data-ia="aria-label:share_al" aria-label="Link to this page">
+  </div>
+  <div class="tabs"><nav class="links wrap" data-ia="aria-label:nav_al" aria-label="Sections">
+    <a href="#why" data-i="n_why">Why teach</a>
+    <a href="#journey" data-i="n_journey">Learner journey</a>
+    <a id="n6" href="#subjects6">Find a teacher</a><a href="#prices" data-i="n_prices">Prices</a>
+    <a href="#paid" data-i="n_paid">Getting paid</a>
+    <a href="#selection" data-i="n_sel">Selection</a>
+    <a href="#apply" data-i="n_apply">Apply</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a class="inv" href="#investors" data-i="n_inv">Investors</a>
+    <a class="inv" href="#dashboard" data-i="n_dash">Demo dashboard</a>
+  </nav></div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <svg id="art" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7A5E"/><stop offset=".55" stop-color="#10261D"/><stop offset="1" stop-color="#0B7A5E"/></linearGradient>
+        <linearGradient id="gB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCB2B"/><stop offset=".5" stop-color="#2FA883"/><stop offset="1" stop-color="#B4DB36"/></linearGradient>
+        <radialGradient id="gG" cx=".62" cy=".4" r=".6"><stop offset="0" stop-color="#F3FBE0" stop-opacity=".9"/><stop offset="1" stop-color="#F3FBE0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="800" height="800" fill="url(#gG)"/>
+      <g id="rb" fill="none" stroke="url(#gB)" stroke-linecap="round"></g>
+      <g id="ra" fill="none" stroke="url(#gA)" stroke-linecap="round"></g>
+      <g id="rc" fill="none" stroke="#10261D" stroke-linecap="round"></g>
+    </svg>
+  </div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="pill"><i></i><span data-i="h_pill">Pre-launch concept · Founding Educators</span></span>
+      <h1 data-i="h1">Teach AI <em>on your terms.</em></h1>
+      <p class="hsub" data-i="h_sub"></p>
+      <p class="lede" data-i="h_lede">TaliSence Academy is a planned Swedish, globally open postgraduate academy in applied AI for working professionals and advanced students. We’re gathering the first independent educators who want to teach live, privately or in online groups.</p>
+      <div class="cta">
+        <a class="btn" href="#apply"><span data-i="cta1">Join Founding Educators</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#try" data-i="cta2">Try the learner experience</a>
+      </div>
+      <ul class="facts">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="hf1">You set your hourly rate</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="hf2">Accept or decline every request</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="hf3">Free to apply</span></li>
+      </ul>
+    </div>
+    <div class="hero-ui" aria-hidden="true">
+      <div class="mock">
+        <div class="mock-h"><span class="live"></span><span data-i="m_title">Live case · 60 min</span><span class="tag" data-i="m_tag">Sample · planned</span></div>
+        <div class="mock-b">
+          <div class="wb"><small data-i="m_wb">Whiteboard</small>
+            <svg viewBox="0 0 240 120" style="margin-top:4px">
+              <path d="M14 104H230M14 104V10" stroke="#10261D" stroke-opacity=".3" stroke-width="1" fill="none"/>
+              <path d="M16 22C50 70 90 88 226 96" stroke="#0B7A5E" stroke-width="2.200" fill="none" stroke-linecap="round"/>
+              <path d="M16 30C50 76 86 78 120 72S190 44 226 26" stroke="#9A4A16" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-dasharray="5 5"/>
+              <circle cx="112" cy="73" r="5" fill="#C9EC55" stroke="#10261D" stroke-width="1.400"/>
+              <path d="M112 66V40" stroke="#10261D" stroke-width="1" stroke-dasharray="2 3"/>
+              <text x="118" y="38" font-size="10" font-family="Georgia,serif" font-style="italic" fill="#10261D" data-i="m_stop">stop here?</text>
+            </svg>
+          </div>
+          <div class="tiles">
+            <div class="tile"><span data-i="m_you_i">You</span><small data-i="m_you">Teacher</small></div>
+            <div class="tile"><span>L</span><small data-i="m_lrn">Learner</small></div>
+          </div>
+          <div class="nb"><small data-i="m_nb">Notebook</small><span class="c"># fit on training data only</span><br>scaler.<span class="k">fit</span>(X_train)</div>
+        </div>
+      </div>
+      <div class="chip"><b data-i="m_req">New booking request</b><span data-i="m_when">Thu 18:00 · 60 min · your rate</span><div class="row"><span data-i="m_acc">Accept</span><span data-i="m_dec">Decline</span></div></div>
+      <span class="mock-note" data-i="m_note">Illustrative mock-up</span>
+    </div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><span class="eyebrow"><span class="num">01</span><span data-i="w_eye">Why teach</span></span>
+      <h2 data-i="w_h2">Bring one real problem. <em>We plan to handle the rest.</em></h2></div>
+      <p data-i="w_p">The best AI teaching starts with something that actually went wrong at work. You bring that case and your judgement. The Academy is designed to carry the scaffolding around it.</p>
+    </div>
+    <div class="grid4">
+      <article class="card"><div class="ib"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></div><h3 data-i="w1h">One real problem</h3><p data-i="w1p">Teach from a case you know inside out — a leaking pipeline, a model that drifted, an evaluation that fooled everyone.</p></article>
+      <article class="card"><div class="ib"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></div><h3 data-i="w2h">Structure, bookings, payments</h3><p data-i="w2p">The Academy plans to provide the course structure, the booking flow and payment handling, so your time goes to teaching.</p></article>
+      <article class="card"><div class="ib"><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg></div><h3 data-i="w3h">Independent and non-exclusive</h3><p data-i="w3p">You stay your own business. No employment, no exclusivity — keep your job, your clients and your other teaching.</p></article>
+      <article class="card"><div class="ib"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></div><h3 data-i="w4h">Your rate, your calendar</h3><p data-i="w4p">You choose your hourly rate and availability, and accept or decline each request. Applying is free.</p></article>
+    </div>
+
+    <div class="sim" id="sim">
+      <div class="sim-l">
+        <span class="label" data-i="s_label">Income simulator</span>
+        <h3 style="margin-top:8px;font-size:1.8rem" data-i="s_h">What could a month look like?</h3>
+        <p class="note" style="margin-top:8px" data-i="s_note">Your own numbers, not a forecast. Bookings depend on learner demand and are not guaranteed.</p>
+        <div class="field">
+          <div class="field-h"><label for="sessions" data-i="s_sess">60-minute sessions per month</label><output id="o-sess" for="sessions">12</output></div>
+          <input type="range" id="sessions" min="1" max="60" step="1" value="12">
+          <div class="scale"><span>1</span><span>60</span></div>
+        </div>
+        <div class="field">
+          <div class="field-h"><label for="rate1" data-i="s_rate">Your fee per hour, ex VAT</label><output data-rate for="rate1">800 SEK</output></div>
+          <input type="range" class="rate-in" id="rate1" min="600" max="1800" step="100" value="800">
+          <div class="scale"><span data-min></span><span data-max></span></div>
+        </div>
+        <p class="fine"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-i="s_bind">This rate also drives the price builder further down.</span></p>
+      </div>
+      <div class="sim-r" aria-live="polite">
+        <div><span class="label" data-i="s_out">Monthly earnings from sessions</span>
+        <div class="big" id="o-month">9,600 SEK</div>
+        <p class="calc" id="o-calc"></p>
+        <p class="note" style="margin-top:6px" data-i="s_tax">Ex VAT, before your own taxes, social contributions and business costs.</p></div>
+        <div class="zeros">
+          <div class="zero"><b id="o-zero">0 SEK</b><strong data-i="z1h">Teacher fee on the base course</strong><span data-i="z1p">The base course is self-study with no teacher time. It costs you nothing.</span></div>
+          <div class="zero"><b data-i="z2b">0 h</b><strong data-i="z2h">Unpaid asynchronous work required</strong><span data-i="z2p">No marking queue or forum duty. Your paid time is booked session time.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="alt">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><span class="eyebrow"><span class="num">02</span><span data-i="j_eye">The learner journey</span></span>
+      <h2 data-i="j_h2">An AI driving licence: <em>theory first, then the road.</em></h2></div>
+      <p data-i="j_p">Each course is planned to follow the same six steps. Learners prove they can reason about a real case, not just recall definitions. Step through it the way they would.</p>
+    </div>
+    <ol class="steps" id="steps" role="tablist" data-ia="aria-label:j_al" aria-label="Journey steps"></ol>
+    <div class="step-d" id="step-d" role="tabpanel" aria-live="polite"></div>
+
+    <div class="two" id="try">
+      <div class="panel">
+        <span class="label" data-i="q_label">Try one question</span>
+        <p class="q" id="q-text"></p>
+        <div class="opts" id="q-opts"></div>
+        <div id="q-fb" aria-live="polite"></div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span class="label" data-i="c_label">Browser classroom preview</span><span class="tagx" data-i="c_tag">Planned features · mock-up</span></div>
+        <div class="browser" style="margin-top:14px">
+          <div class="b-bar" aria-hidden="true"><i></i><i></i><i></i><span data-i="c_url">Live case · churn model review</span></div>
+          <div class="b-tabs" role="tablist" id="c-tabs" data-ia="aria-label:c_al" aria-label="Classroom tools"></div>
+          <div class="b-main">
+            <div class="b-stage" id="c-stage" role="tabpanel"></div>
+            <div class="tiles" aria-hidden="true">
+              <div class="tile"><span>T</span><small data-i="m_you">Teacher</small></div>
+              <div class="tile"><span>L</span><small data-i="m_lrn">Learner</small></div>
+            </div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:12px" data-i="c_note">Whiteboard, notebook and video in one browser tab are planned features. Nothing to install is the goal; the final classroom may look different.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <span id="subjects6" class="label" data-i="sub_label">39 planned subjects — pick one</span>
+      <div class="tools6" id="a6tools"></div><div class="subs" id="subs"></div>
+      <div class="proj"><div class="ib"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></div><div><span class="label" data-i="sub_proj">Applied project</span><p id="proj" aria-live="polite"></p></div></div><div id="actions6"></div><div class="cta"><a id="price6" class="btn" href="#prices"></a><a id="teach6" class="btn ghost" href="#apply"></a><a id="study6" class="btn ghost" href="#wait5"></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="prices"><div class="wrap" id="chosen6"></div>
+  <div class="wrap">
+    <div class="sec-h">
+      <div><span class="eyebrow"><span class="num">03</span><span data-i="p_eye">Price builder</span></span>
+      <h2 data-i="p_h2">What a learner would pay. <em>What you would receive.</em></h2></div>
+      <div><p data-i="p_p">A Swedish consumer example in SEK, including an assumed 25% VAT. Change the teacher rate and every private package reprices.</p>
+      <p style="margin-top:10px"><span class="tagx" data-i="p_tag">Indicative only · no live purchase</span></p></div>
+    </div>
+    <div class="pb">
+      <div class="pb-l">
+        <div class="blk">
+          <div class="field" style="margin-top:0">
+            <div class="field-h"><label for="rate2" data-i="p_rate">Teacher’s chosen fee per hour, ex VAT</label><output data-rate for="rate2">800 SEK</output></div>
+            <input type="range" class="rate-in" id="rate2" min="600" max="1800" step="100" value="800">
+            <div class="scale"><span data-min></span><span data-max></span></div>
+          </div>
+          <div class="base"><div><strong data-i="p_base">Base course — self-study only</strong><p class="note" data-i="p_base_n">Always available on its own. No teacher time included.</p></div><b id="o-base"></b></div>
+        </div>
+        <fieldset class="blk">
+          <legend class="sr" data-i="p_pkg_l">Private sessions with the course</legend>
+          <div class="blk-h"><h3 data-i="p_pkg_h">Private sessions with the course</h3><span class="label" data-i="p_one">Optional · choose one</span><p data-i="p_pkg_p">One-to-one, 30-minute sessions with the teacher, tied to the course.</p></div>
+          <div class="ogrid" id="pkg"></div>
+        </fieldset>
+        <fieldset class="blk">
+          <legend class="sr" data-i="p_ext_l">Level Up Tutoring</legend>
+          <div class="blk-h"><h3 data-i="p_ext_h">Level Up Tutoring</h3><span class="label" data-i="p_one2">Optional · one extra bundle</span><p data-i="p_ext_p">Extra private time that can be added at any point — also after the course has been bought.</p></div>
+          <div class="ogrid five" id="ext"></div>
+          <p class="fine"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-i="p_full">Full Access is 240 minutes as 8 × 30-minute sessions over 30 days, with priority scheduling subject to teacher availability. It is not unlimited time and does not renew automatically.</span></p>
+        </fieldset>
+      </div>
+      <aside class="sum" aria-live="polite">
+        <span class="label" style="color:#9DBBAA" data-i="sm_label">Example · learner in Sweden</span>
+        <h3 style="margin-top:6px" data-i="sm_h">Summary</h3>
+        <dl>
+          <div class="ln"><dt data-i="sm_base">Base course</dt><dd id="s-base"></dd></div>
+          <div class="ln"><dt id="s-pkg-n"></dt><dd id="s-pkg"></dd></div>
+          <div class="ln"><dt id="s-ext-n"></dt><dd id="s-ext"></dd></div>
+          <div class="ln"><dt data-i="sm_min">Total private time</dt><dd id="s-min"></dd></div>
+          <div class="ln tot"><dt><span data-i="sm_tot">Total</span><br><small style="font-weight:400;color:#9DBBAA" data-i="sm_vat">incl. assumed 25% VAT</small></dt><dd id="s-tot"></dd></div>
+        </dl>
+        <div class="teach">
+          <div class="ln"><dt data-i="sm_teach">Teacher compensation</dt><dd id="s-teach"></dd></div>
+          <p id="s-teach-n"></p>
+        </div>
+        <p class="formula" id="s-form"></p>
+        <p class="nobuy"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-i="sm_nobuy">This is a calculator, not a checkout. Nothing can be bought here, and final prices may differ.</span></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="paid" class="academy-night">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><span class="eyebrow"><span class="num" style="color:var(--lime)">04</span><span data-i="g_eye">How you get paid</span></span>
+      <h2 data-i="g_h2">Paid per completed session, <em>as planned.</em></h2></div>
+      <p data-i="g_p">The payment flow below is the intended design for the pilot. It is not live, and details can change before launch.</p>
+    </div>
+    <ol class="flow">
+      <li><h3 data-i="g1h">Verify with Stripe Connect</h3><p data-i="g1p">Planned: you confirm your identity and business details through Stripe Connect before taking bookings.</p></li>
+      <li><h3 data-i="g2h">The learner pays at booking</h3><p data-i="g2p">Payment is taken when a session is booked, so you are not chasing invoices afterwards.</p></li>
+      <li><h3 data-i="g3h">Session completed and confirmed</h3><p data-i="g3p">Each session you hold is confirmed as completed. That confirmation is what triggers your fee.</p></li>
+      <li><h3 data-i="g4h">Agreed fee released</h3><p data-i="g4p">Your agreed fee for that session is released after a dispute window has passed.</p></li>
+    </ol>
+    <p class="warnline"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span data-i="g_warn">Bank timing varies by country, bank and payment provider. We make no promise about when money reaches your account.</span></p>
+
+    <div class="cols">
+      <div>
+        <h3 data-i="g_who">Who can teach in the pilot</h3>
+        <ul class="rules">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg><span><b data-i="r1h">Independent businesses only</b><span data-i="r1p">The pilot is for educators who invoice as their own business — not as employees of the Academy.</span></span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b data-i="r2h">Swedish F-tax</b><span data-i="r2p">In Sweden you need F-tax approval. If you hold FA-tax, the F-tax must be invoked in writing for the assignment.</span></span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><span><b data-i="r3h">Your own taxes and records</b><span data-i="r3p">You are responsible for your own VAT, taxes, social contributions and bookkeeping.</span></span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span><b data-i="r4h">International educators</b><span data-i="r4p">Welcome to apply, subject to local eligibility: business registration, tax rules and payment support where you live.</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i="faq_h">Questions educators ask</h3>
+        <div style="margin-top:18px">
+          <details><summary><span data-i="fq1">What about cancellations?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="fa1">The terms are not final. The plan is a clear cut-off before each session, written into the teacher terms, so you know what applies before you accept a request — both when a learner cancels late and when you need to.</p></details>
+          <details><summary><span data-i="fq2">How does onboarding work?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="fa2">Planned steps: you email your interest, we talk through your subject and the real problem you would teach, you complete verification through Stripe Connect, then set your rate and availability. Applying is free.</p></details>
+          <details><summary><span data-i="fq3">What fees do I pay?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="fa3">There is no application fee and no fee to you on the base course. In the price example on this page the learner’s price ex VAT is your fee divided by 0.8, so the Academy’s planned share sits on top of your chosen fee rather than being deducted from it. Any payment-provider or bank charges will be stated in the teacher terms before the pilot.</p></details>
+          <details><summary><span data-i="fq4">Which languages can I teach in?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i="fa4">English and Swedish come first. The goal is to grow to up to 35 teaching languages over time. Tell us which language you would teach in when you apply.</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="selection" class="alt">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><span class="eyebrow"><span class="num">05</span><span data-i="t_eye">Teacher selection</span></span>
+      <h2 data-i="t_h2">Every teacher is approved <em>by a person.</em></h2></div>
+      <p data-i="t_p">The planned selection is the same for everyone. It looks at whether you can do the work and whether you can teach it. Nothing is decided automatically.</p>
+    </div>
+    <ol class="crit">
+      <li><span><b data-i="t1h">18 or older</b><span data-i="t1p">You confirm that you are an adult.</span></span></li>
+      <li><span><b data-i="t2h">Verified identity</b><span data-i="t2p">Your identity is verified before you can teach.</span></span></li>
+      <li><span><b data-i="t3h">Degree or documented practice</b><span data-i="t3p">A relevant degree, or equivalent practice that you can document.</span></span></li>
+      <li><span><b data-i="t4h">Two examples</b><span data-i="t4p">Two examples of your own applied work in the subject.</span></span></li>
+      <li><span><b data-i="t5h">A reference</b><span data-i="t5p">Someone who can speak about your work or your teaching.</span></span></li>
+      <li><span><b data-i="t6h">Teaching experience</b><span data-i="t6p">Teaching, mentoring or coaching you have done, formal or informal.</span></span></li>
+      <li><span><b data-i="t7h">Sample lesson</b><span data-i="t7p">A short sample lesson built around a real problem you choose.</span></span></li>
+      <li><span><b data-i="t8h">Language</b><span data-i="t8p">Clear, confident teaching in the language you want to teach in.</span></span></li>
+      <li><span><b data-i="t9h">Accessible teaching</b><span data-i="t9p">Teaching that works for learners with different needs and backgrounds.</span></span></li>
+      <li><span><b data-i="t10h">Privacy and IP</b><span data-i="t10p">You protect learners’ privacy and only use material you have the right to use.</span></span></li>
+      <li><span><b data-i="t11h">Independent business</b><span data-i="t11p">You invoice through your own business; in Sweden with F-tax.</span></span></li>
+      <li><span><b data-i="t12h">Stripe checks</b><span data-i="t12p">The planned Stripe Connect verification for payouts is completed.</span></span></li>
+    </ol>
+    <div class="decide">
+      <div><span class="label" data-i="td_l">Who decides</span>
+      <h3 data-i="td_h">Only <em>Thomas Hedlund Leijon</em>, CTO and responsible head of the Academy (ansvarig rektor), may approve teachers.</h3></div>
+      <ul>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span data-i="td1">No automated admission. No algorithm or AI model admits or rejects an applicant.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-i="td2">Nobody else can approve a teacher, and meeting the criteria is not a guarantee of approval.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-i="td3">Documents are asked for later in the process — never through the form on this page.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="wrap apply">
+    <div>
+      <span class="eyebrow"><span class="num">06</span><span data-i="a_eye">Founding Educators</span></span>
+      <h2 data-i="a_h2">Tell us what you would <em>teach.</em></h2>
+      <p class="lead" data-i="a_p">Fill in the form, preview your application, then send it yourself from your own email. It takes a few minutes and costs nothing.</p>
+      <ul class="checks">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="a_c1">Nothing is sent or stored by this page. Your details stay in your browser until you send the email.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="a_c2">No tracking and no analytics. Only your language choice is remembered on this device.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="a_c3">Please leave out sensitive details such as personal identity numbers, bank details or health information.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="a_c4">An expression of interest is not a contract and does not commit either side.</span></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="fg">
+        <div class="f"><label for="f-name" data-i="f_name">Name</label><input type="text" id="f-name" autocomplete="name" maxlength="120"><p class="err" id="e-name" hidden></p></div>
+        <div class="f"><label for="f-email" data-i="f_email">Email</label><input type="email" id="f-email" autocomplete="email" maxlength="160" inputmode="email"><p class="err" id="e-email" hidden></p></div>
+        <div class="f"><label for="f-lang" data-i="f_lang">Teaching language</label><select id="f-lang"></select><p class="err" id="e-lang" hidden></p></div>
+        <div class="f"><label for="f-fee" data-i="f_fee">Preferred hourly fee, ex VAT</label><select id="f-fee"></select></div>
+        <fieldset class="f full"><legend data-i="f_exp">Expertise <small>— choose one or more</small></legend><div class="tools6" id="b6tools"></div><div class="cks" id="f-subs"></div>
+          <label for="f-case" class="sr" data-i="f_case_l">The real problem you would bring</label>
+          <input type="text" id="f-case" maxlength="240" style="margin-top:8px" data-ia="placeholder:f_case_ph" placeholder="Optional: your one real problem">
+          <p class="err" id="e-subs" hidden></p></fieldset>
+        <div class="f full"><label for="f-teach" data-i="f_teach">Teaching experience</label><textarea id="f-teach" maxlength="1200" data-ia="placeholder:f_teach_ph" placeholder="Where and whom have you taught, mentored or coached?"></textarea><p class="err" id="e-teach" hidden></p></div>
+        <div class="f"><label for="f-port" data-i="f_port">Public portfolio <small>— optional</small></label><input type="url" id="f-port" maxlength="240" inputmode="url" placeholder="https://" autocomplete="url"></div>
+        <div class="f"><label for="f-avail" data-i="f_avail">Availability</label><input type="text" id="f-avail" maxlength="200" data-ia="placeholder:f_avail_ph" placeholder="e.g. weekday evenings, 8 h/month"><p class="err" id="e-avail" hidden></p></div>
+        <div class="f full"><label class="agree" for="f-age"><input type="checkbox" id="f-age"><span data-i="f_age">I confirm that I am 18 years or older.</span></label><p class="err" id="e-age" hidden></p></div>
+      </div>
+      <div class="form-foot">
+        <button type="submit" class="btn"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span data-i="f_prev">Preview application</span></button>
+        <p class="note" data-i="f_foot">Previewing sends nothing. You decide whether to email it.</p>
+      </div>
+      <p class="err" id="e-form" role="alert" hidden style="margin-top:12px"></p>
+
+      <div class="prev" id="prev" hidden tabindex="-1">
+        <h3 data-i="pv_h">Your application, ready to send</h3>
+        <p class="note" style="margin-top:6px" data-i="pv_p">Check the text. To change it, edit the form above and preview again.</p>
+        <label class="sr" for="pv-text" data-i="pv_tl">Application text</label>
+        <textarea id="pv-text" readonly style="margin-top:12px"></textarea>
+        <div class="prev-act">
+          <a class="btn lime" id="pv-mail"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span data-i="pv_mail">Open in my email app</span></a>
+          <button type="button" class="btn ghost" id="pv-copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-i="pv_copy">Copy application</span></button>
+        </div>
+        <label class="label" for="pv-addr" style="display:block;margin-top:18px" data-i="pv_al">Send it to</label>
+        <div class="addr"><input id="pv-addr" readonly value="kontakt@talisence.se"><button type="button" class="btn ghost" id="pv-copy-a"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-i="pv_copy_a">Copy address</span></button></div>
+        <p class="must"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-i="pv_must"><b>Not sent yet.</b> This page cannot send email. You must send the message yourself from your email app — or paste the copied text into a new email to the address above.</span></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="investors" class="mintbg">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><span class="eyebrow"><span class="num">07</span><span data-i="i_eye">For investors</span></span>
+      <h2 data-i="i_h2">A narrow academy for a <em>widening skills gap.</em></h2></div>
+      <p data-i="i_p">The idea, the reasoning behind it and the next milestones. Everything below is a plan or a scenario, not a result.</p>
+    </div>
+    <p class="notice"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-i="i_notice"><b>Information only.</b> This is not an offer of securities or an invitation to invest. TaliSence Academy has not launched: there are no customers, no revenue and no signed partners to report.</span></p>
+    <div class="grid4">
+      <article class="card"><span class="kick" data-i="i1k">Problem</span><h3 data-i="i1h">AI use is growing faster than applied skill</h3><p data-i="i1p">More companies use AI every year. The people expected to build and run it often learn from material that stops at theory, and live time with someone who has done the work is hard to find and hard to book.</p></article>
+      <article class="card"><span class="kick" data-i="i2k">Solution</span><h3 data-i="i2h">Self-study structure, private time with practitioners</h3><p data-i="i2p">A base course anyone can take alone, plus optional one-to-one sessions with independent educators who set their own fee. The Academy plans to provide structure, booking and payments; educators bring real cases.</p></article>
+      <article class="card"><span class="kick" data-i="i3k">Growth</span><h3 data-i="i3h">Grow by language and subject</h3><p data-i="i3p">Educators are independent and paid per booked session, so teaching capacity is meant to follow demand. Each new language reuses the same course structure, subject to local quality and demand.</p></article>
+      <article class="card"><span class="kick" data-i="i4k">Go-to-market</span><h3 data-i="i4h">Sweden first, then language by language</h3><p data-i="i4p">Start in English and Swedish with a small group of Founding Educators. Test the model with employer pilots and the first sales before widening. No partners are signed yet.</p></article>
+    </div>
+    <div class="mk">
+      <div class="blk">
+        <span class="label" data-i="im_l">Market signal · Eurostat</span>
+        <h3 style="margin-top:8px" data-i="im_h">EU enterprises with 10 or more employees that use AI</h3>
+        <div class="stats">
+          <div class="stat"><b data-i="im_v1">13.5%</b><span data-i="im_c1">EU, 2024</span></div>
+          <div class="stat"><b data-i="im_v2">20%</b><span data-i="im_c2">EU, 2025</span></div>
+          <div class="stat"><b data-i="im_v3">35%</b><span data-i="im_c3">Sweden, 2025</span></div>
+        </div>
+        <p class="src"><span data-i="im_src">Source:</span> <a href="https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/106920.pdf" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i="im_link">Eurostat, Statistics Explained (PDF)</a>. <span data-i="im_note">These figures describe AI use in enterprises. They do not measure demand for the Academy.</span></p>
+      </div>
+      <div class="blk hyp">
+        <span class="tagx" data-i="ih_tag">Hypothetical · not measured</span>
+        <div class="n" data-i="ih_n">2,000,000</div>
+        <p data-i="ih_p">distinct paying learners a year, worldwide. This is a hypothetical niche that we use as a scenario denominator. It is not a measured market size.</p>
+        <p class="eq" data-i="ih_eq">Year 3 scenario: 6,000 learners = <b>0.30%</b> of that hypothetical number. Illustrative only — there is no actual traction.</p>
+      </div>
+    </div>
+    <div class="blk" style="margin-top:14px">
+      <div class="blk-h"><h3 data-i="ir_h">Teaching languages, cumulative</h3><span class="label" data-i="ir_l">Planned rollout</span></div>
+      <div class="roll">
+        <div><span><span data-i="ir_y1">Year 1</span><small data-i="ir_y1s">English, Swedish</small></span><i><u style="width:5.7%"></u></i><b>2</b></div>
+        <div><span data-i="ir_y2">Year 2</span><i><u style="width:22.9%"></u></i><b>8</b></div>
+        <div><span data-i="ir_y3">Year 3</span><i><u style="width:42.9%"></u></i><b>15</b></div>
+        <div><span data-i="ir_lt">Longer term</span><i><u style="width:100%"></u></i><b>35</b></div>
+      </div>
+      <p class="note" style="margin-top:12px" data-i="ir_n">Each step is subject to local quality and demand. A language opens only when there are educators who can teach it well.</p>
+    </div>
+    <div class="ask">
+      <div><span class="label" data-i="ia_l">Milestone ask</span>
+        <h3 data-i="ia_h">Three milestones before anything else</h3>
+        <p data-i="ia_p">We are looking for conversations that help us reach them. This is not an offer of securities.</p>
+        <p><span data-i="ia_c">Contact:</span> <a href="mailto:kontakt@talisence.se">kontakt@talisence.se</a></p>
+        <a class="btn lime" href="#dashboard"><span data-i="ia_btn">Open the demo dashboard</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="ask3">
+        <div><b>5</b><span data-i="ia1">instructors approved and ready to teach</span></div>
+        <div><b>3</b><span data-i="ia2">employer pilot partners</span></div>
+        <div><b>30</b><span data-i="ia3">initial sales</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" class="academy-night">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><span class="eyebrow"><span class="num" style="color:var(--lime)">08</span><span data-i="d_eye">Demo dashboard</span></span>
+      <h2 data-i="d_h2">The scenario, <em>in numbers you can change.</em></h2></div>
+      <p data-i="d_p">A demonstration built from fixed assumptions. Switch scenario and year to see how the figures move.</p>
+    </div>
+    <p class="notice"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-i="d_notice"><b>Demo · no live data.</b> Every figure here is calculated in your browser from the assumptions listed below. None of it is a result, a forecast or a promise.</span></p>
+    <div class="dash-c">
+      <div><span class="label" data-i="d_scn">Scenario</span><div class="seg" id="d-scn" role="group" data-ia="aria-label:d_scn_al" aria-label="Scenario"></div></div>
+      <div><span class="label" data-i="d_yr">Year</span><div class="seg" id="d-yr" role="group" data-ia="aria-label:d_yr_al" aria-label="Year"></div></div>
+    </div>
+    <div aria-live="polite">
+      <div class="kpis" id="d-kpis"></div>
+      <div class="dgrid">
+        <div class="dcard"><span class="label" data-i="d_ch">Learners per year · one order each</span><div id="d-chart"></div><div class="leg" id="d-leg"></div></div>
+        <div class="dcard"><span class="label" id="d-gl"></span><div class="gauges" id="d-gauges"></div></div>
+      </div>
+      <div class="dcard" style="margin-top:10px"><span class="label" data-i="d_t1">Three-year scenario</span><div class="tw" tabindex="0" role="region" data-ia="aria-label:d_t1_al" aria-label="Three-year scenario table"><table class="dt" id="d-t1"></table></div></div>
+    </div>
+    <div class="dgrid half">
+      <div class="dcard"><span class="label" data-i="d_t2">Order mix and sales per learner</span><div class="tw" tabindex="0" role="region" data-ia="aria-label:d_t2_al" aria-label="Order mix table"><table class="dt" id="d-t2" style="min-width:480px"></table></div></div>
+      <div class="dcard"><span class="label" data-i="d_as">Assumptions</span>
+        <ul class="assume" style="grid-template-columns:1fr">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="d_a1">Learners: 300, 1,500 and 6,000 in years 1 to 3, one order each. Low, base and high multiply this by 0.5, 1 and 1.5.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="d_a2">Order mix: 40% self-study only, 30% Basic, 20% Intermediate, 10% Advanced — an average of 45 minutes of private time.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="d_a3">Instructor fee fixed at 800 SEK per hour ex VAT: 600 SEK instructor cost and 1,942 SEK sales ex VAT per learner.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="d_a4">Planned educators: 5, 20 and 75, each teaching 72 hours a year.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="d_a5">All amounts are before Stripe fees and operating costs. What is left is not profit.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="d_a6">The 2,000,000 learners are a hypothetical scenario denominator, not a measured market.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <div>
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>TaliSence <i>Academy</i></span></a>
+      <p data-i="ft_p">TaliSence Academy is a pre-launch concept. Nothing here is an offer, a job advertisement or a promise of income. Features, prices and terms are indicative and may change. Skill records shown are samples and not accredited qualifications.</p>
+      <p data-i="ft_p2">No cookies, no tracking. Your language choice is saved only in this browser.</p>
+    </div>
+    <ul>
+      <li><a href="https://talisence.se" rel="noopener noreferrer" referrerpolicy="no-referrer">talisence.se</a></li>
+      <li><a href="mailto:kontakt@talisence.se">kontakt@talisence.se</a></li>
+      <li><a href="#top" data-i="ft_top">Back to top</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+var SV={
+skip:'Hoppa till innehållet',proto:'Prototyp',strip_b:'Prototyp',strip_t:'Koncept inför lansering. Inget på den här sidan går att köpa än. Priser, funktioner och villkor är preliminära och kan ändras.',
+n_why:'Varför undervisa',n_journey:'Deltagarens resa',n_prices:'Priser',n_paid:'Så får du betalt',n_apply:'Anmäl intresse',n_cta:'Bli pionjärlärare',
+share:'Dela',share_sr:'Kopiera länk till sidan',share_fb:'Det går inte att kopiera automatiskt här. Markera länken och kopiera den:',
+h_pill:'Koncept inför lansering · Pionjärlärare',h1:'Bli pionjärlärare <em>på TaliSence Academy</em>',h_sub:'Var med från början och forma framtidens globala AI-utbildning.',
+h_lede:'TaliSence Academy är en planerad svensk, globalt öppen akademi på avancerad nivå i tillämpad AI för yrkesverksamma och avancerade studenter. Vi samlar de första självständiga lärarna som vill undervisa live, privat eller i onlineklass.',
+cta1:'Bli pionjärlärare',cta2:'Prova deltagarupplevelsen',hf1:'Du sätter ditt timarvode',hf2:'Tacka ja eller nej till varje förfrågan',hf3:'Gratis att ansöka',
+m_title:'Livecase · 60 min',m_tag:'Exempel · planerat',m_wb:'Whiteboard',m_stop:'stoppa här?',m_you_i:'Du',m_you:'Lärare',m_lrn:'Deltagare',m_nb:'Notebook',
+m_req:'Ny bokningsförfrågan',m_when:'Tors 18.00 · 60 min · ditt arvode',m_acc:'Tacka ja',m_dec:'Tacka nej',m_note:'Illustrativ skiss',
+w_eye:'Varför undervisa',w_h2:'Ta med ett verkligt problem. <em>Vi planerar att sköta resten.</em>',
+w_p:'Den bästa AI-undervisningen börjar i något som faktiskt gick fel på jobbet. Du bidrar med fallet och ditt omdöme. Akademin är tänkt att bära strukturen runt omkring.',
+w1h:'Ett verkligt problem',w1p:'Undervisa utifrån ett fall du kan utan och innan – en pipeline som läckte, en modell som drev iväg, en utvärdering som lurade alla.',
+w2h:'Struktur, bokningar, betalningar',w2p:'Akademin planerar att stå för kursstruktur, bokningsflöde och betalningshantering, så att din tid går till undervisning.',
+w3h:'Självständig och icke-exklusiv',w3p:'Du förblir din egen verksamhet. Ingen anställning, ingen exklusivitet – behåll jobbet, kunderna och annan undervisning.',
+w4h:'Ditt arvode, din kalender',w4p:'Du väljer timarvode och tillgänglighet och tackar ja eller nej till varje förfrågan. Det är gratis att ansöka.',
+s_label:'Inkomstsimulator',s_h:'Hur kan en månad se ut?',s_note:'Dina egna siffror, ingen prognos. Bokningar beror på efterfrågan och kan inte garanteras.',
+s_sess:'60-minuterspass per månad',s_rate:'Ditt arvode per timme, exkl. moms',s_bind:'Samma arvode styr även prisbyggaren längre ned.',
+s_out:'Månadsintäkt från pass',s_tax:'Exkl. moms, före egna skatter, sociala avgifter och kostnader i verksamheten.',
+z1h:'Läraravgift på grundkursen',z1p:'Grundkursen är självstudier utan lärartid. Den kostar dig ingenting.',z2b:'0 h',z2h:'Obetalt asynkront arbete som krävs',z2p:'Ingen rättningskö och ingen forumjour. Din betalda tid är bokade pass.',
+j_eye:'Deltagarens resa',j_h2:'Ett AI-körkort: <em>teori först, sedan ut på vägen.</em>',
+j_p:'Varje kurs är planerad att följa samma sex steg. Deltagarna visar att de kan resonera kring ett verkligt fall, inte bara återge definitioner. Stega igenom resan som de skulle göra.',
+q_label:'Prova en fråga',c_label:'Förhandsvisning av klassrummet i webbläsaren',c_tag:'Planerade funktioner · skiss',c_url:'Livecase · granskning av churnmodell',
+c_note:'Whiteboard, notebook och video i en och samma webbläsarflik är planerade funktioner. Målet är att inget ska behöva installeras; det färdiga klassrummet kan se annorlunda ut.',
+sub_label:'39 planerade ämnen – välj ett',sub_proj:'Tillämpat projekt',
+p_eye:'Prisbyggare',p_h2:'Vad en deltagare skulle betala. <em>Vad du skulle få.</em>',
+p_p:'Ett exempel för en svensk konsument i SEK, inklusive antagen moms på 25 %. Ändra lärarens arvode så räknas alla privata paket om.',p_tag:'Endast vägledande · inget köp möjligt',
+p_rate:'Lärarens valda arvode per timme, exkl. moms',p_base:'Grundkurs – endast självstudier',p_base_n:'Kan alltid köpas för sig. Ingen lärartid ingår.',
+p_pkg_l:'Privata pass till kursen',p_pkg_h:'Privata pass till kursen',p_one:'Valfritt · välj ett',p_pkg_p:'Enskilda 30-minuterspass med läraren, kopplade till kursen.',
+p_ext_l:'Level Up Tutoring',p_ext_h:'Level Up Tutoring',p_one2:'Valfritt · ett extra paket',p_ext_p:'Extra privat tid som kan läggas till när som helst – även efter att kursen har köpts.',
+p_full:'Full Access är 240 minuter som 8 × 30-minuterspass under 30 dagar, med prioriterad bokning i mån av lärarens tillgänglighet. Det är inte obegränsad tid och förnyas inte automatiskt.',
+sm_label:'Exempel · deltagare i Sverige',sm_h:'Sammanställning',sm_base:'Grundkurs',sm_min:'Total privat tid',sm_tot:'Totalt',sm_vat:'inkl. antagen moms 25 %',sm_teach:'Ersättning till läraren',
+sm_nobuy:'Det här är en kalkylator, ingen kassa. Inget kan köpas här och slutliga priser kan avvika.',
+g_eye:'Så får du betalt',g_h2:'Betalt per genomfört pass, <em>enligt plan.</em>',g_p:'Betalflödet nedan är den tänkta utformningen för piloten. Det är inte i drift och detaljer kan ändras före lansering.',
+g1h:'Verifiering via Stripe Connect',g1p:'Planerat: du bekräftar din identitet och dina företagsuppgifter via Stripe Connect innan du tar emot bokningar.',
+g2h:'Deltagaren betalar vid bokning',g2p:'Betalningen tas när ett pass bokas, så du slipper jaga fakturor i efterhand.',
+g3h:'Passet genomförs och bekräftas',g3p:'Varje pass du håller bekräftas som genomfört. Det är bekräftelsen som utlöser ditt arvode.',
+g4h:'Avtalat arvode betalas ut',g4p:'Ditt avtalade arvode för passet frigörs när en tvistefrist har löpt ut.',
+g_warn:'Banktider varierar mellan länder, banker och betalleverantörer. Vi lovar inget om när pengarna når ditt konto.',
+g_who:'Vem kan undervisa i piloten',r1h:'Endast självständiga företagare',r1p:'Piloten är för lärare som fakturerar genom egen verksamhet – inte som anställda hos akademin.',
+r2h:'Svensk F-skatt',r2p:'I Sverige behöver du vara godkänd för F-skatt. Har du FA-skatt ska F-skatten åberopas skriftligen för uppdraget.',
+r3h:'Egna skatter och egen bokföring',r3p:'Du ansvarar själv för moms, skatter, sociala avgifter och bokföring.',
+r4h:'Internationella lärare',r4p:'Välkomna att ansöka, förutsatt lokal behörighet: företagsregistrering, skatteregler och stöd för utbetalningar där du bor.',
+faq_h:'Frågor lärare ställer',fq1:'Vad gäller vid avbokningar?',fa1:'Villkoren är inte fastställda. Planen är en tydlig tidsgräns före varje pass, inskriven i lärarvillkoren, så att du vet vad som gäller innan du tackar ja till en förfrågan – både när en deltagare avbokar sent och när du själv behöver göra det.',
+fq2:'Hur går introduktionen till?',fa2:'Planerade steg: du mejlar ditt intresse, vi pratar igenom ditt ämne och det verkliga problem du vill undervisa utifrån, du genomför verifieringen via Stripe Connect och anger sedan arvode och tillgänglighet. Det är gratis att ansöka.',
+fq3:'Vilka avgifter betalar jag?',fa3:'Ingen ansökningsavgift och ingen avgift för dig på grundkursen. I prisexemplet på den här sidan är deltagarens pris exkl. moms ditt arvode delat med 0,8, så akademins planerade andel läggs ovanpå ditt valda arvode i stället för att dras från det. Eventuella avgifter från betalleverantör eller bank anges i lärarvillkoren före piloten.',
+fq4:'Vilka språk kan jag undervisa på?',fa4:'Engelska och svenska kommer först. Målet är att med tiden växa till upp till 35 undervisningsspråk. Berätta vilket språk du vill undervisa på när du ansöker.',
+a_eye:'Pionjärlärare',a_h2:'Berätta vad du vill <em>undervisa i.</em>',a_p:'Fyll i formuläret, förhandsgranska din ansökan och skicka den sedan själv från din egen e-post. Det tar några minuter och kostar ingenting.',
+a_c1:'Den här sidan skickar och sparar ingenting. Dina uppgifter stannar i webbläsaren tills du skickar mejlet.',a_c2:'Ingen spårning och ingen analys. Bara ditt språkval sparas på den här enheten.',
+a_c3:'Utelämna känsliga uppgifter som personnummer, bankuppgifter eller hälsoinformation.',a_c4:'En intresseanmälan är inget avtal och binder ingen av parterna.',
+f_name:'Namn',f_email:'E-post',f_lang:'Undervisningsspråk',f_fee:'Önskat timarvode, exkl. moms',f_exp:'Expertis <small>– välj ett eller flera</small>',f_case_l:'Det verkliga problem du vill ta med',
+f_teach:'Undervisningserfarenhet',f_port:'Offentlig portfolio <small>– valfritt</small>',f_avail:'Tillgänglighet',f_age:'Jag intygar att jag är 18 år eller äldre.',
+f_prev:'Förhandsgranska ansökan',f_foot:'Förhandsgranskningen skickar ingenting. Du avgör om du vill mejla den.',
+pv_h:'Din ansökan, klar att skicka',pv_p:'Kontrollera texten. Vill du ändra något redigerar du formuläret ovan och förhandsgranskar igen.',pv_tl:'Ansökans text',
+pv_mail:'Öppna i mitt e-postprogram',pv_copy:'Kopiera ansökan',pv_al:'Skicka till',pv_copy_a:'Kopiera adress',
+pv_must:'<b>Inte skickat än.</b> Den här sidan kan inte skicka e-post. Du måste själv skicka meddelandet från ditt e-postprogram – eller klistra in den kopierade texten i ett nytt mejl till adressen ovan.',
+ft_p:'TaliSence Academy är ett koncept inför lansering. Inget här är ett erbjudande, en platsannons eller ett löfte om inkomst. Funktioner, priser och villkor är preliminära och kan ändras. Kompetensintyg som visas är exempel och inga ackrediterade kvalifikationer.',
+ft_p2:'Inga kakor, ingen spårning. Ditt språkval sparas bara i den här webbläsaren.',ft_top:'Till toppen',
+n_sel:'Urval',n_inv:'Investerare',n_dash:'Demodashboard',
+t_eye:'Urval av lärare',t_h2:'Varje lärare godkänns <em>av en människa.</em>',t_p:'Det planerade urvalet är detsamma för alla. Det handlar om huruvida du kan utföra arbetet och om du kan lära ut det. Inget avgörs automatiskt.',
+t1h:'18 år eller äldre',t1p:'Du intygar att du är myndig.',t2h:'Verifierad identitet',t2p:'Din identitet verifieras innan du får undervisa.',
+t3h:'Examen eller dokumenterad praktik',t3p:'En relevant examen, eller motsvarande praktik som du kan dokumentera.',t4h:'Två exempel',t4p:'Två exempel på eget tillämpat arbete inom ämnet.',
+t5h:'En referens',t5p:'Någon som kan uttala sig om ditt arbete eller din undervisning.',t6h:'Undervisningserfarenhet',t6p:'Undervisning, handledning eller coachning du har gjort, formellt eller informellt.',
+t7h:'Provlektion',t7p:'En kort provlektion kring ett verkligt problem som du väljer.',t8h:'Språk',t8p:'Tydlig och säker undervisning på det språk du vill undervisa på.',
+t9h:'Tillgänglig undervisning',t9p:'Undervisning som fungerar för deltagare med olika behov och bakgrund.',t10h:'Integritet och immaterialrätt',t10p:'Du skyddar deltagarnas integritet och använder bara material du har rätt att använda.',
+t11h:'Självständig företagare',t11p:'Du fakturerar genom egen verksamhet; i Sverige med F-skatt.',t12h:'Stripe-kontroller',t12p:'Den planerade verifieringen via Stripe Connect för utbetalningar är genomförd.',
+td_l:'Vem beslutar',td_h:'Endast <em>Thomas Hedlund Leijon</em>, CTO och ansvarig rektor för akademin, får godkänna lärare.',
+td1:'Ingen automatiserad antagning. Ingen algoritm eller AI-modell antar eller avvisar en sökande.',td2:'Ingen annan kan godkänna en lärare, och att uppfylla kriterierna är ingen garanti för godkännande.',td3:'Underlag efterfrågas senare i processen – aldrig via formuläret på den här sidan.',
+i_eye:'För investerare',i_h2:'En smal akademi för ett <em>växande kompetensgap.</em>',i_p:'Idén, resonemanget bakom den och nästa milstolpar. Allt nedan är en plan eller ett scenario, inget resultat.',
+i_notice:'<b>Endast information.</b> Detta är inget erbjudande om värdepapper och ingen inbjudan att investera. TaliSence Academy har inte lanserats: det finns inga kunder, inga intäkter och inga avtalade partner att redovisa.',
+i1k:'Problem',i1h:'AI-användningen växer snabbare än den tillämpade kompetensen',i1p:'Fler företag använder AI för varje år. De som förväntas bygga och förvalta lösningarna lär sig ofta av material som stannar vid teori, och livetid med någon som har gjort jobbet är svår att hitta och svår att boka.',
+i2k:'Lösning',i2h:'Självstudier med struktur, privat tid med praktiker',i2p:'En grundkurs som alla kan läsa på egen hand, plus valfria enskilda pass med självständiga lärare som sätter sitt eget arvode. Akademin planerar att stå för struktur, bokning och betalningar; lärarna bidrar med verkliga fall.',
+i3k:'Tillväxt',i3h:'Väx per språk och ämne',i3p:'Lärarna är självständiga och får betalt per bokat pass, så undervisningskapaciteten är tänkt att följa efterfrågan. Varje nytt språk återanvänder samma kursstruktur, förutsatt lokal kvalitet och efterfrågan.',
+i4k:'Väg till marknaden',i4h:'Sverige först, sedan språk för språk',i4p:'Börja på engelska och svenska med en liten grupp pionjärlärare. Testa modellen med arbetsgivarpiloter och de första försäljningarna innan vi breddar. Inga partner är avtalade än.',
+im_l:'Marknadssignal · Eurostat',im_h:'Företag i EU med minst 10 anställda som använder AI',im_v1:'13,5 %',im_v2:'20 %',im_v3:'35 %',im_c1:'EU, 2024',im_c2:'EU, 2025',im_c3:'Sverige, 2025',
+im_src:'Källa:',im_link:'Eurostat, Statistics Explained (pdf)',im_note:'Siffrorna beskriver AI-användning i företag. De mäter inte efterfrågan på akademin.',
+ih_tag:'Hypotetiskt · inte uppmätt',ih_n:'2 000 000',ih_p:'unika betalande deltagare per år, globalt. Det är en hypotetisk nisch som vi använder som nämnare i scenariot. Det är ingen uppmätt marknadsstorlek.',
+ih_eq:'Scenario år 3: 6 000 deltagare = <b>0,30 %</b> av det hypotetiska talet. Endast illustrativt – det finns ingen faktisk försäljning eller tillväxt att visa.',
+ir_h:'Undervisningsspråk, ackumulerat',ir_l:'Planerad utrullning',ir_y1:'År 1',ir_y1s:'Engelska, svenska',ir_y2:'År 2',ir_y3:'År 3',ir_lt:'På längre sikt',ir_n:'Varje steg förutsätter lokal kvalitet och efterfrågan. Ett språk öppnas först när det finns lärare som kan undervisa väl på det.',
+ia_l:'Milstolpar vi söker stöd för',ia_h:'Tre milstolpar före allt annat',ia_p:'Vi söker samtal som hjälper oss att nå dem. Detta är inget erbjudande om värdepapper.',ia_c:'Kontakt:',ia_btn:'Öppna demodashboarden',
+ia1:'lärare som är godkända och redo att undervisa',ia2:'arbetsgivare som pilotpartner',ia3:'första försäljningar',
+d_eye:'Demodashboard',d_h2:'Scenariot, <em>i siffror du kan ändra.</em>',d_p:'En demonstration byggd på fasta antaganden. Byt scenario och år för att se hur siffrorna rör sig.',
+d_notice:'<b>Demo · inga livedata.</b> Alla siffror här räknas fram i din webbläsare utifrån antagandena nedan. Inget av det är ett resultat, en prognos eller ett löfte.',
+d_scn:'Scenario',d_yr:'År',d_ch:'Deltagare per år · en beställning var',d_t1:'Scenario över tre år',d_t2:'Beställningsmix och försäljning per deltagare',d_as:'Antaganden',
+d_a1:'Deltagare: 300, 1 500 och 6 000 under år 1 till 3, en beställning var. Låg, bas och hög multiplicerar detta med 0,5, 1 och 1,5.',
+d_a2:'Beställningsmix: 40 % enbart självstudier, 30 % Basic, 20 % Intermediate, 10 % Advanced – i genomsnitt 45 minuter privat tid.',
+d_a3:'Lärararvodet är fast 800 kr per timme exkl. moms: 600 kr i lärarkostnad och 1 942 kr i försäljning exkl. moms per deltagare.',
+d_a4:'Planerade lärare: 5, 20 och 75, som var och en undervisar 72 timmar per år.',
+d_a5:'Alla belopp är före Stripe-avgifter och driftskostnader. Det som blir kvar är inte vinst.',
+d_a6:'De 2 000 000 deltagarna är en hypotetisk nämnare i scenariot, ingen uppmätt marknad.',
+d_scn_al:'Scenario',d_yr_al:'År',d_t1_al:'Tabell: scenario över tre år',d_t2_al:'Tabell: beställningsmix',
+brand_al:'TaliSence Academy, till toppen',nav_al:'Avsnitt',lang_al:'Språk',share_al:'Länk till sidan',j_al:'Resans steg',c_al:'Klassrummets verktyg',
+f_case_ph:'Valfritt: ditt verkliga problem',f_teach_ph:'Var och för vilka har du undervisat, handlett eller coachat?',f_avail_ph:'t.ex. vardagskvällar, 8 h/mån'
+};
+var X={
+title:{en:'Teach AI on your terms. — TaliSence Academy (prototype · pre-launch concept)',sv:'Bli pionjärlärare på TaliSence Academy (prototyp · koncept inför lansering)'},
+desc:{en:'TaliSence Academy is a planned Swedish, global postgraduate academy in applied AI. Join the Founding Educators: set your own rate, keep your independence. Pre-launch concept.',sv:'TaliSence Academy är en planerad svensk, global akademi på avancerad nivå i tillämpad AI. Bli pionjärlärare: sätt ditt eget arvode och behåll din självständighet. Koncept inför lansering.'},
+scn:{en:{low:'Low ×0.5',base:'Base ×1',high:'High ×1.5'},sv:{low:'Låg ×0,5',base:'Bas ×1',high:'Hög ×1,5'}},
+yearN:{en:'Year {n}',sv:'År {n}'},today:{en:'Today',sv:'I dag'},
+kL:{en:'Learners',sv:'Deltagare'},kLs:{en:'one order each',sv:'en beställning var'},
+kS:{en:'Sales ex VAT',sv:'Försäljning exkl. moms'},kSs:{en:'{p} per learner',sv:'{p} per deltagare'},
+kC:{en:'Instructor cost',sv:'Lärarkostnad'},kCs:{en:'{p} per learner, ex VAT',sv:'{p} per deltagare, exkl. moms'},
+kR:{en:'Left before Stripe and operating costs',sv:'Kvar före Stripe-avgifter och driftskostnader'},kRs:{en:'not a profit figure',sv:'inget vinstmått'},
+gl:{en:'Gauges · {y}',sv:'Mätare · {y}'},
+g1:{en:'Share of the hypothetical niche',sv:'Andel av den hypotetiska nischen'},g1c:{en:'{l} of a hypothetical {n} learners. A scenario denominator, not a measured market.',sv:'{l} av hypotetiska {n} deltagare. En nämnare i scenariot, ingen uppmätt marknad.'},
+g2:{en:'Planned educator capacity used',sv:'Utnyttjad planerad lärarkapacitet'},g2c:{en:'{h} of {c} planned teaching hours ({e} educators × 72 h).',sv:'{h} av {c} planerade undervisningstimmar ({e} lärare × 72 h).'},
+g2o:{en:'Above plan: {h} h needed, {c} h planned. About {n} educators at 72 h a year would be required.',sv:'Över plan: {h} h behövs, {c} h planerade. Det skulle krävas cirka {n} lärare med 72 h per år.'},
+g3:{en:'Teaching languages',sv:'Undervisningsspråk'},g3c:{en:'{g} of a longer-term 35, subject to local quality and demand.',sv:'{g} av 35 på längre sikt, förutsatt lokal kvalitet och efterfrågan.'},
+th1:{en:['Year','Learners','Sales ex VAT','Instructor cost','Left before Stripe and operating costs','Teaching hours','Planned educators','Planned hours','Languages'],sv:['År','Deltagare','Försäljning exkl. moms','Lärarkostnad','Kvar före Stripe-avgifter och driftskostnader','Undervisnings­timmar','Planerade lärare','Planerade timmar','Språk']},
+th2:{en:['Option','Share of orders','Private time','Sales ex VAT per order','Instructor cost per order'],sv:['Alternativ','Andel av beställningar','Privat tid','Försäljning exkl. moms per beställning','Lärarkostnad per beställning']},
+self:{en:'Self-study only',sv:'Enbart självstudier'},avg:{en:'Weighted average',sv:'Viktat genomsnitt'},
+legS:{en:'Selected scenario',sv:'Valt scenario'},legO:{en:'Other scenarios',sv:'Övriga scenarier'},legN:{en:'Today: 0 learners, no traction',sv:'I dag: 0 deltagare, ingen försäljning'},
+chAl:{en:'Line chart of scenario learners: {a} in year 1, {b} in year 2 and {c} in year 3.',sv:'Linjediagram över deltagare i scenariot: {a} år 1, {b} år 2 och {c} år 3.'},
+perMonth:{en:'/ month',sv:'/ månad'},perH:{en:'/h',sv:'/h'},
+calc:{en:'{n} × 60 min × {r} per hour',sv:'{n} × 60 min × {r} per timme'},
+none:{en:'None',sv:'Inget'},pkgNone:{en:'Self-study only',sv:'Bara självstudier'},extNone:{en:'No extra tutoring',sv:'Ingen extra handledning'},
+pkgN:{en:'Private sessions',sv:'Privata pass'},extN:{en:'Level Up Tutoring',sv:'Level Up Tutoring'},
+teachN:{en:'{m} min of private time × {r} per hour, ex VAT, before the teacher’s own taxes and costs. Nothing is paid to the teacher for the self-study base course.',sv:'{m} min privat tid × {r} per timme, exkl. moms, före lärarens egna skatter och kostnader. Ingen ersättning går till läraren för grundkursen med självstudier.'},
+form:{en:'Each package = hours × {r} ÷ 0.8 × 1.25 (assumed VAT), rounded up to the nearest whole krona per package.',sv:'Varje paket = timmar × {r} ÷ 0,8 × 1,25 (antagen moms), avrundat uppåt till närmaste hela krona per paket.'},
+days:{en:'8 × 30 min over 30 days',sv:'8 × 30 min under 30 dagar'},
+copied:{en:'Link copied',sv:'Länken är kopierad'},copiedA:{en:'Application copied',sv:'Ansökan är kopierad'},copiedAd:{en:'Address copied',sv:'Adressen är kopierad'},
+manual:{en:'Copying isn’t available. The text is selected — copy it manually.',sv:'Det går inte att kopiera automatiskt. Texten är markerad – kopiera den manuellt.'},
+choose:{en:'Choose a language…',sv:'Välj språk …'},
+eReq:{en:'Please fill in this field.',sv:'Fyll i det här fältet.'},eEmail:{en:'Enter a valid email address.',sv:'Ange en giltig e-postadress.'},eSubs:{en:'Choose at least one subject.',sv:'Välj minst ett ämne.'},
+eAge:{en:'You need to confirm that you are 18 or older.',sv:'Du behöver intyga att du är 18 år eller äldre.'},eLang:{en:'Choose a teaching language.',sv:'Välj ett undervisningsspråk.'},eForm:{en:'Please check the marked fields, then preview again.',sv:'Kontrollera de markerade fälten och förhandsgranska igen.'},
+retry:{en:'Try again',sv:'Försök igen'},right:{en:'Correct',sv:'Rätt'},wrong:{en:'Not quite',sv:'Inte riktigt'},
+role:{en:'Teacher’s role',sv:'Lärarens roll'},
+subj:{en:'Founding Educator interest',sv:'Intresseanmälan pionjärlärare'},
+pvHead:{en:'TaliSence Academy — Founding Educator interest',sv:'TaliSence Academy — intresseanmälan, pionjärlärare'},
+pvL:{en:['Name','Email','Teaching language','Expertise','Real problem I would bring','Teaching experience','Public portfolio','Preferred hourly fee','Availability','Age'],sv:['Namn','E-post','Undervisningsspråk','Expertis','Verkligt problem jag vill ta med','Undervisningserfarenhet','Offentlig portfolio','Önskat timarvode','Tillgänglighet','Ålder']},
+pvAge:{en:'I confirm that I am 18 years or older.',sv:'Jag intygar att jag är 18 år eller äldre.'},pvEx:{en:'per hour, ex VAT',sv:'per timme, exkl. moms'},pvNo:{en:'—',sv:'—'}
+};
+var STEPS=[
+{t:{en:'Knowledge check',sv:'Kunskapskoll'},k:{en:'Self-study',sv:'Självstudier'},d:{en:'A short diagnostic at the start shows what the learner already knows and where the gaps are, so nobody sits through theory they have already mastered.',sv:'En kort diagnos i början visar vad deltagaren redan kan och var luckorna finns, så att ingen behöver sitta igenom teori de redan behärskar.'},r:{en:'No teacher time needed.',sv:'Ingen lärartid behövs.'}},
+{t:{en:'Guided theory',sv:'Guidad teori'},k:{en:'Self-study',sv:'Självstudier'},d:{en:'Structured self-study material builds the concepts in order, with worked examples taken from realistic cases.',sv:'Strukturerat självstudiematerial bygger upp begreppen i ordning, med genomarbetade exempel från realistiska fall.'},r:{en:'No teacher time needed. The Academy plans to provide the structure.',sv:'Ingen lärartid behövs. Akademin planerar att stå för strukturen.'}},
+{t:{en:'Module test',sv:'Modulprov'},k:{en:'Self-study',sv:'Självstudier'},d:{en:'A test after each module gives instant feedback and allows retries. Learners move on when they can show they understand.',sv:'Ett prov efter varje modul ger direkt återkoppling och kan göras om. Deltagaren går vidare när förståelsen är visad.'},r:{en:'Automatic feedback. No marking for you.',sv:'Automatisk återkoppling. Ingen rättning för dig.'}},
+{t:{en:'Live case',sv:'Livecase'},k:{en:'Live · with you',sv:'Live · med dig'},d:{en:'The learner works through a real problem together with a teacher in the browser classroom. This is where your case and your judgement come in. It is for learners who add private sessions to the course.',sv:'Deltagaren arbetar sig igenom ett verkligt problem tillsammans med en lärare i klassrummet i webbläsaren. Det är här ditt fall och ditt omdöme kommer in. Det gäller deltagare som lägger till privata pass till kursen.'},r:{en:'Booked session time, paid at the rate you chose.',sv:'Bokad passtid, betald enligt det arvode du valt.'}},
+{t:{en:'Final practical assessment',sv:'Praktiskt slutprov'},k:{en:'Practical · with rubric',sv:'Praktiskt · med bedömningsmatris'},d:{en:'A practical task assessed against a rubric that is shown in advance, so learners know what good work looks like before they start.',sv:'En praktisk uppgift som bedöms mot en matris som visas i förväg, så att deltagaren vet hur bra arbete ser ut redan innan start.'},r:{en:'Any teacher time involved is meant to be booked, paid session time.',sv:'Eventuell lärartid är tänkt att vara bokad, betald passtid.'},
+ x:{en:'<span class="label">Sample rubric</span><table class="rub"><tr><th>Criterion</th><th>Meets the bar when…</th></tr><tr><td>Problem framing</td><td>the goal and the metric fit the real decision</td></tr><tr><td>Data handling</td><td>no information leaks from test to training</td></tr><tr><td>Evaluation</td><td>results are checked on unseen data</td></tr><tr><td>Communication</td><td>limits and risks are stated plainly</td></tr></table>',sv:'<span class="label">Exempel på bedömningsmatris</span><table class="rub"><tr><th>Kriterium</th><th>Godkänt när …</th></tr><tr><td>Problemformulering</td><td>mål och mått passar det verkliga beslutet</td></tr><tr><td>Datahantering</td><td>ingen information läcker från test till träning</td></tr><tr><td>Utvärdering</td><td>resultaten kontrolleras på osedda data</td></tr><tr><td>Kommunikation</td><td>begränsningar och risker anges tydligt</td></tr></table>'}},
+{t:{en:'Sample skill record',sv:'Kompetensintyg (exempel)'},k:{en:'Record · not accredited',sv:'Intyg · inte ackrediterat'},d:{en:'A record of what the learner demonstrated, tied to the rubric. It documents skills shown in the course. It is not an accredited qualification, a degree or a licence to practise.',sv:'Ett intyg över vad deltagaren har visat, kopplat till bedömningsmatrisen. Det dokumenterar färdigheter som visats i kursen. Det är ingen ackrediterad kvalifikation, examen eller yrkeslegitimation.'},r:{en:'Nothing for you to issue or administer.',sv:'Inget för dig att utfärda eller administrera.'},
+ x:{en:'<div class="rec"><span class="tagx">Sample · not accredited</span><h4>AI driving licence — Machine learning</h4><dl><div><dt>Learner</dt><dd>Sample Learner</dd></div><div><dt>Demonstrated</dt><dd>Leakage-safe validation · honest evaluation · clear reporting of limits</dd></div><div><dt>Basis</dt><dd>Final practical assessment against the published rubric</dd></div></dl></div>',sv:'<div class="rec"><span class="tagx">Exempel · inte ackrediterat</span><h4>AI-körkort — Maskininlärning</h4><dl><div><dt>Deltagare</dt><dd>Exempel Deltagare</dd></div><div><dt>Visat</dt><dd>Läckagesäker validering · ärlig utvärdering · tydlig redovisning av begränsningar</dd></div><div><dt>Underlag</dt><dd>Praktiskt slutprov mot den publicerade bedömningsmatrisen</dd></div></dl></div>'}}
+];
+var QUIZ={q:{en:'You standardise every feature using the mean and standard deviation of the whole dataset, and only then split it into training and test sets. Test accuracy looks excellent. What is the most likely problem?',sv:'Du standardiserar alla variabler med medelvärde och standardavvikelse från hela datamängden och delar först därefter upp den i tränings- och testdata. Träffsäkerheten på testdata ser utmärkt ut. Vad är det troligaste problemet?'},
+o:[
+{a:{en:'Nothing. Scaling never affects evaluation.',sv:'Inget. Skalning påverkar aldrig utvärderingen.'},f:{en:'The scaler has already seen the test rows, so the test score is no longer an honest estimate. Look at the order of the steps.',sv:'Skalningen har redan sett testraderna, så testresultatet är inte längre en ärlig uppskattning. Titta på stegens ordning.'}},
+{ok:1,a:{en:'Data leakage: statistics from the test set shaped the preprocessing.',sv:'Dataläckage: statistik från testdata har format förbehandlingen.'},f:{en:'Information from the test set leaked into training through the scaler. Split first, fit the preprocessing on training data only, then apply it to the test set.',sv:'Information från testdata läckte in i träningen via skalningen. Dela upp först, anpassa förbehandlingen enbart på träningsdata och tillämpa den sedan på testdata.'}},
+{a:{en:'The model is underfitting and needs more features.',sv:'Modellen är underanpassad och behöver fler variabler.'},f:{en:'An excellent test score is the opposite symptom of underfitting. The clue is in when the scaling happened.',sv:'Ett utmärkt testresultat är motsatsen till symptomet på underanpassning. Ledtråden är när skalningen gjordes.'}},
+{a:{en:'The test set is too small to trust.',sv:'Testmängden är för liten för att lita på.'},f:{en:'Size can matter, but nothing in the question points to it. The issue is the order of scaling and splitting.',sv:'Storleken kan spela roll, men inget i frågan pekar på det. Problemet är ordningen mellan skalning och uppdelning.'}}
+]};
+var SUBS=[
+{n:{en:'Machine learning',sv:'Maskininlärning'},p:{en:'Build a customer-churn model on tabular data with a leakage-safe validation pipeline.',sv:'Bygg en modell för kundbortfall på tabelldata med en läckagesäker valideringskedja.'}},
+{n:{en:'Deep learning',sv:'Djupinlärning'},p:{en:'Train and tune a small neural network that forecasts demand from time-series data.',sv:'Träna och finjustera ett litet neuralt nätverk som prognostiserar efterfrågan utifrån tidsseriedata.'}},
+{n:{en:'Python',sv:'Python'},p:{en:'Turn a messy CSV export into a tested, reproducible data-cleaning package.',sv:'Gör om en rörig CSV-export till ett testat och reproducerbart paket för datatvätt.'}},
+{n:{en:'Mathematics',sv:'Matematik'},p:{en:'Derive gradient descent for logistic regression and implement it from scratch.',sv:'Härled gradientnedstigning för logistisk regression och implementera den från grunden.'}},
+{n:{en:'Computer vision',sv:'Datorseende'},p:{en:'Detect defects in product images with transfer learning and a written error analysis.',sv:'Upptäck defekter i produktbilder med transfer learning och en skriftlig felanalys.'}},
+{n:{en:'NLP',sv:'NLP'},p:{en:'Classify and route support tickets in Swedish and English, evaluated per class.',sv:'Klassificera och dirigera supportärenden på svenska och engelska, utvärderat per klass.'}},
+{n:{en:'GenAI & LLMs',sv:'GenAI & LLM:er'},p:{en:'Build a retrieval-augmented assistant over your own documents with a groundedness test set.',sv:'Bygg en assistent med retrieval-augmented generation över egna dokument, med en testmängd för faktaförankring.'}},
+{n:{en:'MLOps',sv:'MLOps'},p:{en:'Ship a model as a versioned API with monitoring and a rollback plan.',sv:'Driftsätt en modell som ett versionerat API med övervakning och en plan för återställning.'}},
+{n:{en:'AI ethics',sv:'AI-etik'},p:{en:'Review a hiring-screening model for bias and risk, and write the mitigation memo.',sv:'Granska en modell för urval vid rekrytering med avseende på bias och risk, och skriv ett åtgärds-pm.'}}
+];
+SUBS.push(...[{"n":{"sv":"Promptdesign","en":"Prompt engineering"},"p":{"sv":"Jämför tre instruktioner för samma uppgift och bedöm svaren med en matris.","en":"Compare three prompts for the same task using a scoring rubric."}},{"n":{"sv":"AI-agenter","en":"AI agents"},"p":{"sv":"Bygg en agent som föreslår mötestider och inväntar godkännande.","en":"Build an agent that suggests meeting times and waits for approval."}},{"n":{"sv":"RAG och vektorsökning","en":"RAG and vector search"},"p":{"sv":"Testa om en sökassistent hittar rätt stycke i en handbok.","en":"Test whether a search assistant retrieves the right handbook passage."}},{"n":{"sv":"Multimodal AI","en":"Multimodal AI"},"p":{"sv":"Jämför en produktbild med en beskrivning och markera avvikelser.","en":"Compare a product photo with its description and flag discrepancies."}},{"n":{"sv":"AI för ljud och tal","en":"Speech and audio AI"},"p":{"sv":"Mät transkriptionsfel i inspelningar med olika bakgrundsljud.","en":"Measure transcription errors across different noise levels."}},{"n":{"sv":"Utvärdering av språkmodeller","en":"LLM evaluation"},"p":{"sv":"Bygg ett test som fångar påhittade källor i modellsvar.","en":"Build a test for invented citations in model responses."}},{"n":{"sv":"SQL och databaser","en":"SQL and databases"},"p":{"sv":"Skriv en fråga som hittar dubbla order utan att radera data.","en":"Find duplicate orders without deleting data."}},{"n":{"sv":"Statistik och experiment","en":"Statistics and experiments"},"p":{"sv":"Planera ett A/B-test och förklara osäkerheten i resultatet.","en":"Design an A/B test and explain uncertainty in the result."}},{"n":{"sv":"Datavisualisering och Power BI","en":"Data visualisation and Power BI"},"p":{"sv":"Bygg en rapport som visar var kunder lämnar köpflödet.","en":"Build a dashboard showing checkout drop-off."}},{"n":{"sv":"Data engineering","en":"Data engineering"},"p":{"sv":"Skapa ett dataflöde som upptäcker saknade värden före träning.","en":"Build a pipeline that flags missing values before training."}},{"n":{"sv":"Tidsserier och prognoser","en":"Time series and forecasting"},"p":{"sv":"Jämför en säsongsprognos med en enkel baslinje.","en":"Compare a seasonal forecast with a simple baseline."}},{"n":{"sv":"Optimering och beslutsstöd","en":"Optimisation and decision support"},"p":{"sv":"Fördela leveranser med hänsyn till kostnad och kapacitet.","en":"Allocate deliveries under cost and capacity constraints."}},{"n":{"sv":"AI-stödd programmering","en":"AI-assisted coding"},"p":{"sv":"Granska AI-genererad kod och skriv tester för gränsfall.","en":"Review generated code and test boundary cases."}},{"n":{"sv":"API:er och integrationer","en":"APIs and integrations"},"p":{"sv":"Anslut en modell till ett test-API och hantera uteblivna svar.","en":"Connect a model to a test API and handle timeouts."}},{"n":{"sv":"Automatisering utan kod","en":"No-code automation"},"p":{"sv":"Bygg ett flöde som sorterar ärenden för mänsklig granskning.","en":"Route incoming requests for human review."}},{"n":{"sv":"Molntjänster och AI","en":"Cloud AI"},"p":{"sv":"Jämför svarstid och kostnad för två modeller i molnet.","en":"Compare latency and cost for two hosted models."}},{"n":{"sv":"Robotik och autonoma system","en":"Robotics and autonomous systems"},"p":{"sv":"Simulera en robot som hittar en säker väg genom ett lager.","en":"Simulate a robot navigating a warehouse safely."}},{"n":{"sv":"AI på mobila enheter","en":"Edge and mobile AI"},"p":{"sv":"Mät hur komprimering påverkar modellens träffsäkerhet och minnesbehov.","en":"Measure accuracy and memory use after model compression."}},{"n":{"sv":"AI för HR och rekrytering","en":"AI for HR and recruitment"},"p":{"sv":"Granska en fiktiv jobbannons för otydliga kompetenskrav.","en":"Audit a fictional job posting for ambiguous criteria."}},{"n":{"sv":"AI för ekonomi och lön","en":"AI for finance and payroll"},"p":{"sv":"Hitta avvikelser i syntetiska löneunderlag och motivera varje flagga.","en":"Explain anomalies in synthetic payroll data."}},{"n":{"sv":"AI för administration","en":"AI for administration"},"p":{"sv":"Gör ett mötesprotokoll till en kontrollerbar åtgärdslista.","en":"Turn minutes into a verifiable action list."}},{"n":{"sv":"AI för ledare och chefer","en":"AI for leaders and managers"},"p":{"sv":"Prioritera tre AI-projekt efter verksamhetsnytta och risk.","en":"Rank three AI initiatives by value and risk."}},{"n":{"sv":"AI för marknadsföring","en":"AI for marketing"},"p":{"sv":"Skapa en kampanj och föreslå hur effekten kan mätas.","en":"Design a campaign and a way to measure its impact."}},{"n":{"sv":"AI för försäljning och kundservice","en":"AI for sales and customer service"},"p":{"sv":"Avgör vilka kundfrågor som bör lämnas över till en människa.","en":"Decide which customer queries should go to a human."}},{"n":{"sv":"AI i undervisning","en":"AI in education"},"p":{"sv":"Utforma en uppgift där studenten redovisar sin egen arbetsprocess.","en":"Design an assignment that reveals the learner’s reasoning."}},{"n":{"sv":"AI för forskning och källkritik","en":"AI for research and source evaluation"},"p":{"sv":"Kontrollera ett AI-genererat referat mot originalstudien.","en":"Check an AI summary against the original study."}},{"n":{"sv":"AI för juridik och regelefterlevnad","en":"AI for law and compliance"},"p":{"sv":"Spåra avtalsvillkor i ett övningsfall och ange vad som behöver granskas.","en":"Trace clauses in a sample contract and flag review needs."}},{"n":{"sv":"AI i offentlig sektor","en":"AI in the public sector"},"p":{"sv":"Gör en lättläst version av en kommunal informationstext och verifiera fakta.","en":"Simplify and fact-check a public notice."}},{"n":{"sv":"AI-säkerhet och dataskydd","en":"AI security and privacy"},"p":{"sv":"Kartlägg informationsflöden och minimera personuppgifter i ett övningsfall.","en":"Map data flows and minimise personal data in a practice case."}},{"n":{"sv":"AI-styrning och riskhantering","en":"AI governance and risk management"},"p":{"sv":"Skapa ett riskregister med ansvariga och uppföljningsdatum.","en":"Create a risk register with owners and review dates."}}]);
+var PK=[{id:'none',m:0},{id:'basic',m:30,n:'Basic',d:'1 × 30 min'},{id:'inter',m:90,n:'Intermediate',d:'3 × 30 min'},{id:'adv',m:180,n:'Advanced',d:'6 × 30 min'}];
+var EXT=[{id:'none',m:0},{id:'focus',m:30,n:'Focus',d:'30 min'},{id:'deep',m:60,n:'Deep Dive',d:'60 min'},{id:'sprint',m:120,n:'Sprint',d:'120 min'},{id:'full',m:240,n:'Full Access',d:'240 min',dd:1}];
+var LANGS={en:['English','Swedish','Norwegian','Danish','Finnish','Icelandic','German','Dutch','French','Spanish','Portuguese','Italian','Polish','Czech','Hungarian','Romanian','Greek','Turkish','Ukrainian','Estonian','Latvian','Lithuanian','Arabic','Persian','Hebrew','Hindi','Bengali','Urdu','Mandarin Chinese','Japanese','Korean','Vietnamese','Thai','Indonesian','Swahili'],
+sv:['Engelska','Svenska','Norska','Danska','Finska','Isländska','Tyska','Nederländska','Franska','Spanska','Portugisiska','Italienska','Polska','Tjeckiska','Ungerska','Rumänska','Grekiska','Turkiska','Ukrainska','Estniska','Lettiska','Litauiska','Arabiska','Persiska','Hebreiska','Hindi','Bengali','Urdu','Kinesiska (mandarin)','Japanska','Koreanska','Vietnamesiska','Thailändska','Indonesiska','Swahili']};
+var TOOLS=[{i:'i-board',n:{en:'Whiteboard',sv:'Whiteboard'}},{i:'i-code',n:{en:'Notebook',sv:'Notebook'}},{i:'i-video',n:{en:'Video',sv:'Video'}}];
+var BASE=1490,EMAIL='kontakt@talisence.se',KEY='talisence-academy-lang';
+
+var EN={},ENA={},lang='en';
+var S={sessions:12,rate:800,pkg:'basic',ext:'none',step:0,sub:0,tool:0,q:-1,scn:'base',yr:2};
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function t(o){return o[lang]}
+function mq(q){return !!(window.matchMedia&&window.matchMedia(q).matches)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,lang==='sv'?'\u00a0':',')}
+function kr(n){return num(n)+(lang==='sv'?'\u00a0kr':'\u00a0SEK')}
+function price(m){return m?Math.ceil(m*S.rate*5/192):0} /* hours*rate/0.8*1.25 = minutes*rate*5/192 */
+function find(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return a[0]}
+function ico(id){return '<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>'}
+
+/* ---------- language ---------- */
+$$('[data-i]').forEach(function(el){var k=el.getAttribute('data-i');if(!(k in EN))EN[k]=el.innerHTML});
+$$('[data-ia]').forEach(function(el){el.getAttribute('data-ia').split(';').forEach(function(p){var a=p.split(':');ENA[a[1]]=el.getAttribute(a[0])})});
+function applyStatic(){
+  $$('[data-i]').forEach(function(el){var k=el.getAttribute('data-i');el.innerHTML=lang==='sv'&&SV[k]!=null?SV[k]:EN[k]});
+  $$('[data-ia]').forEach(function(el){el.getAttribute('data-ia').split(';').forEach(function(p){var a=p.split(':');el.setAttribute(a[0],lang==='sv'&&SV[a[1]]!=null?SV[a[1]]:ENA[a[1]])})});
+  document.documentElement.lang=lang;document.title=t(X.title);
+  var m=$('meta[name=description]');if(m)m.setAttribute('content',t(X.desc));
+  $$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+}
+function setLang(l,user){
+  lang=l==='sv'?'sv':'en';
+  if(user){
+    try{localStorage.setItem(KEY,lang)}catch(e){}
+    try{var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+    hidePreview();
+  }
+  applyStatic();renderSteps();renderQuiz();renderTools();renderSubs();renderOptions();renderForm();calc();renderDash();build5();setup6();
+  $('#share-pop').hidden=true;
+}
+(function(){
+  var q='',st=null;
+  try{q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase().slice(0,2)}catch(e){}
+  try{st=localStorage.getItem(KEY)}catch(e){}
+  lang=(q==='sv'||q==='en')?q:((st==='sv'||st==='en')?st:'en');
+})();
+$$('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'),true)})});
+
+/* ---------- toast, copy, share ---------- */
+var toastT;
+function toast(msg){var el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on')},2600)}
+function legacyCopy(text,field){
+  var el=field,tmp=false,ok=false;
+  if(!el){el=document.createElement('textarea');el.value=text;el.setAttribute('readonly','');el.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(el);tmp=true}
+  try{el.focus();el.select();el.setSelectionRange(0,el.value.length);ok=document.execCommand('copy')}catch(e){ok=false}
+  if(tmp)document.body.removeChild(el);
+  return ok;
+}
+function copy(text,field){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text).then(function(){return true},function(){return legacyCopy(text,field)})}
+  return Promise.resolve(legacyCopy(text,field));
+}
+var PATH='/p-a64f8b2c19e04c75bd37.html';
+function shareUrl(){return location.href.split(/[?#]/)[0]+'?lang='+lang}
+$('#share').addEventListener('click',function(){
+  var url=shareUrl(),pop=$('#share-pop'),inp=$('#share-url');
+  copy(url).then(function(ok){
+    if(ok){pop.hidden=true;toast(t(X.copied))}
+    else{inp.value=url;pop.hidden=false;inp.focus();inp.select()}
+    $('#share').setAttribute('aria-expanded',String(!ok));
+  });
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('#share-pop').hidden=true}});
+document.addEventListener('click',function(e){var p=$('#share-pop');if(!p.hidden&&!p.contains(e.target)&&!$('#share').contains(e.target))p.hidden=true});
+
+/* ---------- scroll spy ---------- */
+var tabsEl=$('.links');
+if('IntersectionObserver' in window){
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;$$('.links a').forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on&&tabsEl.scrollTo)tabsEl.scrollTo({left:a.offsetLeft-tabsEl.clientWidth/2+a.offsetWidth/2,behavior:'auto'})})})},{rootMargin:'-45% 0px -50% 0px'});
+  $$('main section[id]').forEach(function(s){spy.observe(s)});
+}
+
+/* ---------- calculators ---------- */
+function fill(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+var sess=$('#sessions');
+sess.addEventListener('input',function(){S.sessions=+sess.value;calc()});
+$$('.rate-in').forEach(function(r){r.addEventListener('input',function(){S.rate=+r.value;calc()})});
+function calc(){
+  sess.value=S.sessions;fill(sess);$('#o-sess').textContent=S.sessions;
+  $$('.rate-in').forEach(function(r){r.value=S.rate;fill(r);r.setAttribute('aria-valuetext',kr(S.rate))});
+  $$('[data-rate]').forEach(function(o){o.textContent=kr(S.rate)});
+  $$('[data-min]').forEach(function(o){o.textContent=kr(600)});$$('[data-max]').forEach(function(o){o.textContent=kr(1800)});
+  $('#o-month').innerHTML=esc(kr(S.sessions*S.rate))+'<small>'+t(X.perMonth)+'</small>';
+  $('#o-calc').textContent=t(X.calc).replace('{n}',S.sessions).replace('{r}',kr(S.rate));
+  $('#o-zero').textContent=kr(0);
+  var p=find(PK,S.pkg),x=find(EXT,S.ext),pp=price(p.m),xp=price(x.m),mins=p.m+x.m;
+  $('#o-base').textContent=kr(BASE);$('#s-base').textContent=kr(BASE);
+  $$('[data-price]').forEach(function(el){var m=+el.getAttribute('data-price');el.textContent=m?'+ '+kr(price(m)):kr(0)});
+  $('#s-pkg-n').textContent=t(X.pkgN)+': '+(p.m?p.n+' · '+p.d:t(X.none).toLowerCase());
+  $('#s-ext-n').textContent=t(X.extN)+': '+(x.m?x.n+' · '+x.d:t(X.none).toLowerCase());
+  $('#s-pkg').textContent=kr(pp);$('#s-ext').textContent=kr(xp);
+  $('#s-min').textContent=mins+' min';
+  $('#s-tot').textContent=kr(BASE+pp+xp);
+  $('#s-teach').textContent=kr(mins*S.rate/60);
+  $('#s-teach-n').textContent=t(X.teachN).replace('{m}',mins).replace('{r}',kr(S.rate));
+  rec5();$('#s-form').textContent=t(X.form).replace('{r}',kr(S.rate));
+}
+function optHtml(name,o,sel,noneD){
+  return '<label class="opt"><input type="radio" name="'+name+'" value="'+o.id+'"'+(o.id===sel?' checked':'')+'><span class="opt-b"><strong>'+(o.m?o.n:t(X.none))+'</strong><small>'+(o.m?(o.dd?t(X.days):o.d):noneD)+'</small><em data-price="'+o.m+'"></em></span></label>';
+}
+function renderOptions(){
+  $('#pkg').innerHTML=PK.map(function(o){return optHtml('pkg',o,S.pkg,t(X.pkgNone))}).join('');
+  $('#ext').innerHTML=EXT.map(function(o){return optHtml('ext',o,S.ext,t(X.extNone))}).join('');
+}
+$('#pkg').addEventListener('change',function(e){S.pkg=e.target.value;calc()});
+$('#ext').addEventListener('change',function(e){S.ext=e.target.value;calc()});
+
+/* ---------- journey ---------- */
+function renderSteps(){
+  $('#steps').innerHTML=STEPS.map(function(s,i){return '<li role="presentation"><button type="button" role="tab" id="st'+i+'" aria-controls="step-d" aria-selected="'+(i===S.step)+'" tabindex="'+(i===S.step?0:-1)+'" data-step="'+i+'"><i>'+(i+1)+'</i><span>'+esc(t(s.t))+'</span></button></li>'}).join('');
+  var s=STEPS[S.step],d=$('#step-d');d.setAttribute('aria-labelledby','st'+S.step);
+  d.innerHTML='<div><span class="kind">'+esc(t(s.k))+'</span><h3>'+(S.step+1)+'. '+esc(t(s.t))+'</h3><p>'+esc(t(s.d))+'</p><div class="role">'+ico('i-user')+'<span><b>'+t(X.role)+':</b> '+esc(t(s.r))+'</span></div></div><div class="xtra">'+(s.x?t(s.x):journeyList())+'</div>';
+}
+function journeyList(){return '<span class="label">'+(lang==='sv'?'Hela resan':'The whole journey')+'</span><ul>'+STEPS.map(function(s,i){return '<li>'+ico(i<=S.step?'i-check':'i-clock')+'<span>'+esc(t(s.t))+' — <i style="color:var(--ink3);font-style:normal">'+esc(t(s.k))+'</i></span></li>'}).join('')+'</ul>'}
+$('#steps').addEventListener('click',function(e){var b=e.target.closest('[data-step]');if(!b)return;S.step=+b.getAttribute('data-step');renderSteps();$('#st'+S.step).focus()});
+$('#steps').addEventListener('keydown',function(e){var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:(e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0);if(!d)return;e.preventDefault();S.step=(S.step+d+STEPS.length)%STEPS.length;renderSteps();$('#st'+S.step).focus()});
+
+function renderQuiz(){
+  $('#q-text').textContent=t(QUIZ.q);
+  var done=S.q>-1,ok=done&&QUIZ.o[S.q].ok;
+  $('#q-opts').innerHTML=QUIZ.o.map(function(o,i){return '<button type="button" data-q="'+i+'"'+(done?' disabled':'')+' class="'+(done&&i===S.q?(ok?'right':'wrong'):'')+'"><b>'+'ABCD'.charAt(i)+'</b><span>'+esc(t(o.a))+'</span></button>'}).join('');
+  $('#q-fb').innerHTML=done?'<div class="fb'+(ok?'':' bad')+'"><b>'+t(ok?X.right:X.wrong)+'</b>'+esc(t(QUIZ.o[S.q].f))+'<br><button type="button" class="btn sm ghost" id="q-retry">'+ico('i-retry')+'<span>'+t(X.retry)+'</span></button></div>':'';
+}
+$('#q-opts').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b||S.q>-1)return;S.q=+b.getAttribute('data-q');renderQuiz();var r=$('#q-retry');if(r)r.focus()});
+$('#q-fb').addEventListener('click',function(e){if(e.target.closest('#q-retry')){S.q=-1;renderQuiz();var f=$('#q-opts button');if(f)f.focus()}});
+
+function renderTools(){
+  var sv=lang==='sv';
+  $('#c-tabs').innerHTML=TOOLS.map(function(o,i){return '<button type="button" role="tab" aria-controls="c-stage" aria-selected="'+(i===S.tool)+'" data-tool="'+i+'">'+ico(o.i)+'<span>'+t(o.n)+'</span></button>'}).join('');
+  var h;
+  if(S.tool===0){h='<svg viewBox="0 0 420 220" role="img" aria-label="'+(sv?'Whiteboardskiss: dela upp data först, anpassa skalningen bara på träningsdata':'Whiteboard sketch: split the data first, fit the scaler on training data only')+'" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#10261D">'
+    +'<rect x="14" y="16" width="392" height="34" rx="8" fill="#F6F1E6" stroke="#10261D" stroke-width="1.300"/><text x="210" y="39" text-anchor="middle">'+(sv?'alla data':'all data')+'</text>'
+    +'<path d="M150 50V78M330 50V78" stroke="#10261D" stroke-width="1.300" fill="none"/>'
+    +'<rect x="14" y="78" width="280" height="38" rx="8" fill="#DCEFE3" stroke="#0B7A5E" stroke-width="1.600"/><text x="154" y="102" text-anchor="middle">'+(sv?'träning 80 %':'train 80%')+'</text>'
+    +'<rect x="304" y="78" width="102" height="38" rx="8" fill="#FBEBDD" stroke="#9A4A16" stroke-width="1.600"/><text x="355" y="102" text-anchor="middle">'+(sv?'test 20 %':'test 20%')+'</text>'
+    +'<path d="M154 116C154 140 170 150 190 158" stroke="#0B7A5E" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M182 151l9 7-11 3" stroke="#0B7A5E" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    +'<rect x="192" y="142" width="110" height="36" rx="18" fill="#10261D"/><text x="247" y="165" text-anchor="middle" fill="#C9EC55">'+(sv?'skalning.fit':'scaler.fit')+'</text>'
+    +'<path d="M355 116C355 146 330 158 306 160" stroke="#9A4A16" stroke-width="2" fill="none" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M322 134l22 22M344 134l-22 22" stroke="#9A4A16" stroke-width="2.400" stroke-linecap="round"/>'
+    +'<text x="352" y="182" text-anchor="middle" fill="#9A4A16">'+(sv?'läckage!':'leakage!')+'</text>'
+    +'<text x="16" y="208" fill="#293F35">'+(sv?'dela först → anpassa på träning → tillämpa på test':'split first → fit on train → apply to test')+'</text></svg>'}
+  else if(S.tool===1){h='<div class="cell"><pre><span class="k">In [1]:</span> X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)</pre></div>'
+    +'<div class="cell"><pre><span class="k">In [2]:</span> scaler = StandardScaler().fit(X_train)  <span style="color:#43584D"># '+(sv?'bara träningsdata':'training data only')+'</span>\n        X_test_s = scaler.transform(X_test)</pre></div>'
+    +'<div class="cell out"><pre><span class="k">Out[3]:</span> '+(sv?'ärligt testresultat – lägre än det läckande, och sant':'honest test score — lower than the leaky one, and true')+'</pre></div>'}
+  else{h='<div class="vid"><div class="tile"><span>T</span><small>'+(sv?'Lärare':'Teacher')+'</small></div><div class="tile"><span>L</span><small>'+(sv?'Deltagare':'Learner')+'</small></div></div>'}
+  $('#c-stage').innerHTML=h;
+}
+$('#c-tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tool]');if(!b)return;S.tool=+b.getAttribute('data-tool');renderTools();$('[data-tool="'+S.tool+'"]').focus()});
+
+let cats6=[['Alla ämnen','All subjects'],['AI och programmering','AI and programming'],['Generativ AI','Generative AI'],['Data och analys','Data and analytics'],['Teknik och automation','Engineering and automation'],['AI i arbetslivet','AI at work'],['Utbildning och samhälle','Education and society']];
+function catalog6(prefix,teacher){
+let host=$(teacher?'#f-subs':'#subs'),panel=$('#'+prefix+'tools'),get=i=>cats6[i][lang==='sv'?0:1],name=i=>t(SUBS[i].n);
+panel.innerHTML='<label>'+L('Sök ämne','Find a subject')+'<input type="search" placeholder="'+L('T.ex. HR eller agenter','Try HR or agents')+'"></label><label>'+L('Ämnesområde','Subject area')+'<select>'+cats6.map((v,i)=>'<option value="'+i+'">'+get(i)+'</option>').join('')+'</select></label><button type="button">'+L('Visa alla','Show all')+'</button><output aria-live="polite"></output>';
+let q=panel.querySelector('input'),cat=panel.querySelector('select'),out=panel.querySelector('output');
+function filter6(){
+let count=0,picked=[],term=q.value.trim().toLowerCase();
+host.querySelectorAll('.g7').forEach(n=>n.remove());let last=0;
+Array.from(host.children).forEach((el,i)=>{let item=SUBS[i],ok=(!+cat.value||1+Math.floor(Math.max(0,i-3)/6)===+cat.value)&&[item.n.en,item.n.sv].join(' ').toLowerCase().includes(term);el.hidden=!ok;if(ok){count++;let k=1+Math.floor(Math.max(0,i-3)/6);if(k!==last){last=k;let hd=document.createElement('strong');hd.className='g7';hd.textContent=get(k);el.before(hd)}}if(teacher&&el.firstChild.checked)picked.push(name(i))});
+out.textContent=(count?count+L(' av ',' of ')+SUBS.length:L('Ingen träff. Prova ett annat sökord.','No matches. Try another term.'))+(teacher?' · '+L('Valda','Selected')+' ('+picked.length+') '+picked.join(' · '):'');
+}
+cat.onchange=q.oninput=filter6;panel.querySelector('button').onclick=()=>{q.value='';cat.value='0';filter6();q.focus()};host.onchange=filter6;host.onfiltered6=filter6;filter6()
+}
+function setup6(){
+catalog6('a6',false);catalog6('b6',true);
+$('#b6tools').insertAdjacentHTML('afterbegin','<strong style="flex:1 0 100%;font-size:21px">'+L('Vilka av de 39 ämnena vill du undervisa i?','Which of the 39 subjects would you like to teach?')+'</strong>');
+$('#teach6').textContent=L('Jag vill undervisa i ämnet','Teach this subject');
+$('#teach6').onclick=()=>{let check=$$('#f-subs input')[S.sub];check.checked=true;check.dispatchEvent(new Event('change',{bubbles:true}));hidePreview();$('#apply').scrollIntoView()};
+$('#study6').textContent=L('Anmäl intresse för ämnet','Register interest');
+$('#study6').onclick=()=>{let form=$('#wait5');form.elements.area.value=t(SUBS[S.sub].n);form.elements.role.selectedIndex=0;form.scrollIntoView()};
+$('#n6').textContent=L('Hitta lärare','Find a teacher');$('#actions6').innerHTML='<b>'+L('Hitta lärare · fiktivt exempel','Find a teacher · fictional example')+'</b><div id="result6"></div>';
+sync6()
+}
+function sync6(){let el=$('#result6');if(!el)return;let n=t(SUBS[S.sub].n);$('[data-i="sub_proj"]').textContent=L('Tillämpat projekt · ','Applied project · ')+n;
+let names=['A. Li','M. Jones','N. Kim','E. Lind','S. Berg','D. Park','R. Noor','J. Chen','T. Holm','C. Roy','L. Kim','I. Shah','M. Ali'];let who=names[Math.floor(S.sub/3)];
+el.textContent=who+' · '+n+' · '+L('Privat och onlineklass','Private and online class');$('#price6').textContent=L('Se pris för ','Price for ')+n;$('#chosen6').textContent=L('Valt ämne · ','Selected subject · ')+n+' / '+who+' · '+L('demo','demo')}
+
+function renderSubs(){
+  $('#subs').innerHTML=SUBS.map(function(s,i){return '<button type="button" aria-pressed="'+(i===S.sub)+'" data-sub="'+i+'">'+esc(t(s.n))+'</button>'}).join('');
+  $('#proj').textContent=t(SUBS[S.sub].p);sync6();if($('#subs').onfiltered6)$('#subs').onfiltered6();
+}
+$('#subs').addEventListener('click',function(e){var b=e.target.closest('[data-sub]');if(!b)return;S.sub=+b.getAttribute('data-sub');renderSubs();$('[data-sub="'+S.sub+'"]').focus()});
+
+/* ---------- investor demo dashboard (fixed assumptions, no live data) ---------- */
+var DY=[{l:300,e:5,g:2},{l:1500,e:20,g:8},{l:6000,e:75,g:15}],SC={low:.5,base:1,high:1.5},HRS=72,NICHE=2000000,LT=35,DFEE=800;
+var MIX=[{s:40,m:0},{s:30,m:30,n:'Basic'},{s:20,m:90,n:'Intermediate'},{s:10,m:180,n:'Advanced'}];
+MIX.forEach(function(o){o.p=BASE/1.25+o.m/60*DFEE/0.8;o.c=o.m/60*DFEE});
+function wavg(k){return MIX.reduce(function(a,o){return a+o.s*o[k]},0)/100}
+var PER=wavg('p'),COST=wavg('c'),MINS=wavg('m');
+function pc(x,d){return x.toFixed(d).replace('.',lang==='sv'?',':'.')+(lang==='sv'?'\u00a0%':'%')}
+function dyr(i){var k=SC[S.scn],y=DY[i],l=y.l*k,h=l*MINS/60;return {l:l,s:l*PER,c:l*COST,r:l*(PER-COST),h:h,e:y.e,cap:y.e*HRS,g:y.g}}
+function gauge(v,txt){v=Math.max(0,Math.min(100,v));return '<svg viewBox="0 0 180 104" aria-hidden="true"><path d="M20 92A70 70 0 0 1 160 92" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14" stroke-linecap="round"/><path d="M20 92A70 70 0 0 1 160 92" fill="none" stroke="#C9EC55" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="'+v.toFixed(1)+' 100"'+(v<.5?' stroke-opacity="0"':'')+'/><text x="90" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="#fff">'+esc(txt)+'</text></svg>'}
+function renderDash(){
+  var yn=function(i){return t(X.yearN).replace('{n}',i+1)},d=dyr(S.yr),i;
+  $('#d-scn').innerHTML=['low','base','high'].map(function(k){return '<button type="button" data-scn="'+k+'" aria-pressed="'+(k===S.scn)+'">'+X.scn[lang][k]+'</button>'}).join('');
+  $('#d-yr').innerHTML=DY.map(function(y,j){return '<button type="button" data-yr="'+j+'" aria-pressed="'+(j===S.yr)+'">'+yn(j)+'</button>'}).join('');
+  $('#d-kpis').innerHTML=[['k-learners',X.kL,num(d.l),t(X.kLs)],['k-sales',X.kS,kr(d.s),t(X.kSs).replace('{p}',kr(PER))],['k-cost',X.kC,kr(d.c),t(X.kCs).replace('{p}',kr(COST))],['k-left',X.kR,kr(d.r),t(X.kRs)]]
+    .map(function(a){return '<div class="kpi"><span class="label">'+t(a[1])+'</span><b id="'+a[0]+'">'+esc(a[2])+'</b><span>'+esc(a[3])+'</span></div>'}).join('');
+  /* chart */
+  var xs=[70,230,400,570],Y=function(v){return 262-v/9000*212},h='',ser=function(k){return [0].concat(DY.map(function(y){return y.l*SC[k]}))},
+      line=function(a){return a.map(function(v,j){return (j?'L':'M')+xs[j]+' '+Y(v).toFixed(1)}).join('')},sel=ser(S.scn);
+  [0,3000,6000,9000].forEach(function(v){h+='<path d="M56 '+Y(v)+'H604" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text x="48" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="#9DBBAA">'+num(v)+'</text>'});
+  h+='<rect x="'+(xs[S.yr+1]-34)+'" y="34" width="68" height="252" rx="12" fill="rgba(201,236,85,.08)"/>';
+  ['low','base','high'].forEach(function(k){if(k!==S.scn)h+='<path d="'+line(ser(k))+'" fill="none" stroke="#7FA291" stroke-width="1.600" stroke-dasharray="5 6" stroke-linecap="round"/>'});
+  h+='<path d="'+line(sel)+'L'+xs[3]+' '+Y(0)+'L'+xs[0]+' '+Y(0)+'Z" fill="rgba(201,236,85,.13)"/><path d="'+line(sel)+'" fill="none" stroke="#C9EC55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  sel.forEach(function(v,j){h+='<circle cx="'+xs[j]+'" cy="'+Y(v).toFixed(1)+'" r="'+(j===S.yr+1?6.5:4.5)+'" fill="#10261D" stroke="#C9EC55" stroke-width="2.500"/><text x="'+xs[j]+'" y="'+(Y(v)-14).toFixed(1)+'" text-anchor="middle" font-family="Georgia,serif" font-size="'+(j===S.yr+1?19:15)+'" fill="#fff">'+num(v)+'</text><text x="'+xs[j]+'" y="304" text-anchor="middle" font-size="12" fill="'+(j===S.yr+1?'#fff':'#9DBBAA')+'">'+(j?yn(j-1):t(X.today))+'</text>'});
+  $('#d-chart').innerHTML='<svg class="chart" viewBox="0 0 620 316" role="img" aria-label="'+esc(t(X.chAl).replace('{a}',num(sel[1])).replace('{b}',num(sel[2])).replace('{c}',num(sel[3])))+'" font-family="system-ui,sans-serif">'+h+'</svg>';
+  $('#d-leg').innerHTML='<span><i class="s"></i>'+t(X.legS)+' · '+X.scn[lang][S.scn]+'</span><span><i></i>'+t(X.legO)+'</span><span>'+t(X.legN)+'</span>';
+  /* gauges */
+  var share=d.l/NICHE*100,use=d.h/d.cap*100,over=use>100;
+  $('#d-gl').textContent=t(X.gl).replace('{y}',yn(S.yr));
+  $('#d-gauges').innerHTML=
+    '<div class="gauge">'+gauge(share/0.5*100,pc(share,2))+'<div><strong>'+t(X.g1)+': <span id="g-share" style="display:inline;color:inherit;font-size:inherit;white-space:nowrap">'+pc(share,2)+'</span></strong><span>'+esc(t(X.g1c).replace('{l}',num(d.l)).replace('{n}',num(NICHE)))+'</span></div></div>'+
+    '<div class="gauge">'+gauge(use,pc(use,0))+'<div><strong>'+t(X.g2)+': <span id="g-cap" style="display:inline;color:inherit;font-size:inherit;white-space:nowrap">'+pc(use,0)+'</span></strong><span'+(over?' class="over"':'')+'>'+esc(t(over?X.g2o:X.g2c).replace('{h}',num(d.h)).replace('{c}',num(d.cap)).replace('{e}',d.e).replace('{n}',Math.ceil(d.h/HRS)))+'</span></div></div>'+
+    '<div class="gauge">'+gauge(d.g/LT*100,d.g+' / '+LT)+'<div><strong>'+t(X.g3)+': <span id="g-lang" style="display:inline;color:inherit;font-size:inherit;white-space:nowrap">'+d.g+' / '+LT+'</span></strong><span>'+esc(t(X.g3c).replace('{g}',d.g))+'</span></div></div>';
+  /* tables */
+  var th=function(a){return '<thead><tr>'+a.map(function(x){return '<th scope="col">'+x+'</th>'}).join('')+'</tr></thead>'},rows='';
+  for(i=0;i<DY.length;i++){var r=dyr(i);rows+='<tr'+(i===S.yr?' class="sel"':'')+'><td>'+yn(i)+'</td><td>'+num(r.l)+'</td><td>'+kr(r.s)+'</td><td>'+kr(r.c)+'</td><td>'+kr(r.r)+'</td><td>'+num(r.h)+' h</td><td>'+r.e+'</td><td>'+num(r.cap)+' h</td><td>'+r.g+'</td></tr>'}
+  $('#d-t1').innerHTML=th(t(X.th1))+'<tbody>'+rows+'</tbody>';
+  $('#d-t2').innerHTML=th(t(X.th2))+'<tbody>'+MIX.map(function(o){return '<tr><td>'+(o.n||t(X.self))+'</td><td>'+pc(o.s,0)+'</td><td>'+o.m+' min</td><td>'+kr(o.p)+'</td><td>'+kr(o.c)+'</td></tr>'}).join('')+'</tbody><tfoot><tr><td>'+t(X.avg)+'</td><td>'+pc(100,0)+'</td><td id="m-min">'+num(MINS)+' min</td><td id="m-per">'+kr(PER)+'</td><td id="m-cost">'+kr(COST)+'</td></tr></tfoot>';
+}
+$('#d-scn').addEventListener('click',function(e){var b=e.target.closest('[data-scn]');if(!b)return;S.scn=b.getAttribute('data-scn');renderDash();$('[data-scn="'+S.scn+'"]').focus()});
+$('#d-yr').addEventListener('click',function(e){var b=e.target.closest('[data-yr]');if(!b)return;S.yr=+b.getAttribute('data-yr');renderDash();$('[data-yr="'+S.yr+'"]').focus()});
+
+/* ---------- form ---------- */
+var F={name:$('#f-name'),email:$('#f-email'),lang:$('#f-lang'),fee:$('#f-fee'),cas:$('#f-case'),teach:$('#f-teach'),port:$('#f-port'),avail:$('#f-avail'),age:$('#f-age')};
+var errs={};
+function renderForm(){
+  var lv=F.lang.value,fv=F.fee.value||String(S.rate),o='<option value="">'+t(X.choose)+'</option>';
+  LANGS[lang].forEach(function(n,i){o+='<option value="'+i+'">'+esc(n)+'</option>'});
+  F.lang.innerHTML=o;F.lang.value=lv;
+  o='';for(var r=600;r<=1800;r+=100)o+='<option value="'+r+'">'+esc(kr(r))+t(X.perH)+'</option>';
+  F.fee.innerHTML=o;F.fee.value=fv;
+  var ch=$$('#f-subs input').map(function(c){return c.checked});
+  $('#f-subs').innerHTML=SUBS.map(function(s,i){return '<label class="ck"><input type="checkbox" value="'+i+'"'+(ch[i]?' checked':'')+'><span>'+esc(t(s.n))+'</span></label>'}).join('');
+  showErrs();
+}
+function showErrs(){
+  ['name','email','lang','subs','teach','avail','age'].forEach(function(k){
+    var p=$('#e-'+k),m=errs[k];p.hidden=!m;p.textContent=m?t(m):'';
+    var f=k==='subs'?null:F[k];if(f){if(m){f.setAttribute('aria-invalid','true');f.setAttribute('aria-describedby','e-'+k)}else{f.removeAttribute('aria-invalid');f.removeAttribute('aria-describedby')}}
+  });
+  var any=Object.keys(errs).length>0,ef=$('#e-form');ef.hidden=!any;ef.textContent=any?t(X.eForm):'';
+}
+function hidePreview(){$('#prev').hidden=true;$('#pv-mail').removeAttribute('href');$('#pv-text').value=''}
+function clean(s){return String(s).replace(/\s+/g,' ').trim()}
+$('#form').addEventListener('input',hidePreview);
+$('#form').addEventListener('change',hidePreview);
+$('#form').addEventListener('submit',function(e){
+  e.preventDefault();errs={};
+  var subs=$$('#f-subs input').filter(function(c){return c.checked}).map(function(c){return t(SUBS[+c.value].n)});
+  var v={name:clean(F.name.value),email:clean(F.email.value),teach:F.teach.value.trim(),avail:clean(F.avail.value),cas:clean(F.cas.value),port:clean(F.port.value)};
+  if(!v.name)errs.name=X.eReq;
+  if(!v.email)errs.email=X.eReq;else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email))errs.email=X.eEmail;
+  if(F.lang.value==='')errs.lang=X.eLang;
+  if(!subs.length)errs.subs=X.eSubs;
+  if(!v.teach)errs.teach=X.eReq;
+  if(!v.avail)errs.avail=X.eReq;
+  if(!F.age.checked)errs.age=X.eAge;
+  showErrs();
+  if(Object.keys(errs).length){hidePreview();var first=['name','email','lang','subs','teach','avail','age'].filter(function(k){return errs[k]})[0];(first==='subs'?$('#f-subs input'):F[first]).focus();return}
+  var L=t(X.pvL),lines=[t(X.pvHead),'',
+    L[0]+': '+v.name,L[1]+': '+v.email,L[2]+': '+LANGS[lang][+F.lang.value],L[3]+': '+subs.join(', '),L[4]+': '+(v.cas||t(X.pvNo)),'',
+    L[5]+':',v.teach,'',L[6]+': '+(v.port||t(X.pvNo)),L[7]+': '+num(+F.fee.value)+' SEK '+t(X.pvEx),L[8]+': '+v.avail,L[9]+': '+t(X.pvAge)];
+  lines.push($('#format5').selectedOptions[0].textContent);var body=lines.join('\n');
+  $('#pv-text').value=body;
+  $('#pv-mail').setAttribute('href','mailto:'+EMAIL+'?subject='+encodeURIComponent(t(X.subj)+' – '+v.name)+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n')));
+  var pv=$('#prev');pv.hidden=false;pv.focus({preventScroll:true});if(pv.scrollIntoView)pv.scrollIntoView({block:'start',behavior:mq('(prefers-reduced-motion: reduce)')?'auto':'smooth'});
+});
+$('#pv-copy').addEventListener('click',function(){var f=$('#pv-text');copy(f.value,f).then(function(ok){if(!ok){f.focus();f.select()}toast(t(ok?X.copiedA:X.manual))})});
+$('#pv-copy-a').addEventListener('click',function(){var f=$('#pv-addr');copy(f.value,f).then(function(ok){if(!ok){f.focus();f.select()}toast(t(ok?X.copiedAd:X.manual))})});
+$('#pv-addr').addEventListener('focus',function(){this.select()});
+
+var page5='<!DOCTYPE html>'+document.documentElement.outerHTML.replace(/ data-scenario="[^"]*"/,'');var V=new URLSearchParams(location.search||document.documentElement.dataset.scenario||''),clock5,sec5=0,mode5='both',group5=6,expert5=0,ci5=[90,85,90,75,80,85,85,95],missing5=false;
+function bounded(k,d,min,max){let n=Number(V.get(k));return V.has(k)&&Number.isInteger(n)&&n>=min&&n<=max?n:d}
+if(!location.search&&V.has('lang'))lang=V.get('lang')==='sv'?'sv':'en';S.sessions=bounded('sessions',12,1,60);S.rate=Math.round(bounded('rate',800,600,1800)/100)*100;group5=bounded('group',6,2,10);
+if(PK.some(o=>o.id===V.get('pkg')))S.pkg=V.get('pkg');if(EXT.some(o=>o.id===V.get('ext')))S.ext=V.get('ext');
+if(['both','private','class'].includes(V.get('mode')))mode5=V.get('mode');
+function L(a,b){return lang==='sv'?a:b}
+function add5(where,pos,id,cls='wrap'){let el=document.createElement('div');el.className='v5 '+cls;el.id=id;$(where).insertAdjacentElement(pos,el)}
+add5('.hero .cta','afterend','truth','');add5('#why','beforebegin','tracks');add5('#journey','beforebegin','learn');add5('#prices','beforebegin','studio');add5('#s-form','afterend','receipt','ink pane');add5('#prices','afterend','groups');add5('#paid','afterend','money');add5('#form','afterbegin','modes','');add5('#apply','beforebegin','pioneers');add5('#investors','beforebegin','intelligence');add5('#dashboard','beforebegin','pilot');add5('footer','afterend','changes');
+function tag5(n=1){return '<span class="tag5 '+['ok','','hyp'][n]+'">'+[L('Byggt · demo','Built · demo'),L('Planerat','Planned'),L('Hypotes','Hypothesis')][n]+'</span>'}
+function rail5(s){return '<div class="rail">'+s.split('|').map(v=>'<div>'+v+'</div>').join('')+'</div>'}
+function money5(x){return x.toLocaleString(lang==='sv'?'sv-SE':'en-GB',{maximumFractionDigits:2})+' '+L('kr','SEK')}
+function row5(n,v){return '<div class="row5"><span>'+n+'</span><b>'+money5(v)+'</b></div>'}
+function rec5(){let m=find(PK,S.pkg).m,n=find(EXT,S.ext).m,a=price(m)+price(n),b=(m+n)*S.rate/60,total=BASE+a;
+$('#receipt').innerHTML='<h3>'+L('Ditt kvitto · privat','Your receipt · private')+'</h3>'+row5(L('Grundkurs exkl. moms','Base net'),BASE*.8)+row5(L('Lärararvode','Teacher fee'),b)+row5(L('Academy på lärartid¹','Academy on tuition¹'),a*.8-b)+row5(L('Antagen moms','Assumed VAT'),total*.2)+row5(L('Du betalar','You pay'),total)+'<small>¹ '+L('Inkluderar avrundning. Betalavgifter och lärarens egna skatter ingår inte i fördelningen.','Includes rounding. Payment costs and educator taxes excluded.')+'</small>';groupCalc5()}
+function scenario5(){let u=new URL(location.href);u.search=new URLSearchParams({lang,rate:S.rate,sessions:S.sessions,pkg:S.pkg,ext:S.ext,group:group5,mode:mode5});u.hash='groups';return u.href}
+function groupCalc5(){if(!$('#gbar'))return;$('#r5').value=S.rate;$('#rule5').textContent=money5(S.rate)+' × 4 h × 1,40';let g=group5,fee=S.rate*4*1.4,gross=fee/.8*1.25,per=gross/g;$('#gnum').textContent=g;$('#gbar').innerHTML=Array.from({length:g},(_,i)=>'<span>'+(i+1)+'</span>').join('');$('#gvalues').innerHTML=row5(L('Lärare · 80 % netto','Teacher · 80% net'),fee)+row5(L('Academy · 20 % netto','Academy · 20% net'),fee/4)+row5(L('Moms · 25 %','VAT · 25%'),gross/5)+row5(L('Hela klassen inkl. moms','Group incl. VAT'),gross)+row5(L('Lärartid per person','Tuition per person'),per)+row5(L('Med grundkurs per person','With course per person'),BASE+per);$('#gshare').value=location.protocol==='file:'?new URL(scenario5()).search+'#groups':scenario5();$('#ginfo').textContent=L('Varje stapel motsvarar en elev. Grönt visar lärarens del per elev, ','Each bar represents a learner. Green shows the teacher share per learner, ')+money5(fee/g)+L('. Lime visar akademins del före moms.','. Lime shows the Academy share before VAT.')}
+function build5(){
+clearInterval(clock5);
+let h=(a,b)=>'<h2>'+L(a,b)+'</h2>',p=(a,b)=>'<p>'+L(a,b)+'</p>',head=(a,b)=>'<h3>'+L(a,b)+'</h3>',go=(id,a,b)=>'<a class="go" href="#'+id+'">'+L(a,b)+'</a>',box=s=>'<div class="pane">'+s+'</div>',two=(a,b)=>'<div class="duo">'+box(a)+box(b)+'</div>';
+document.title='TaliSence Academy · '+L('Tillämpad AI','Applied AI');
+$('.hero h1').innerHTML=L('Lär dig AI med en expert.<br><em>Eller bli den experten.</em>','Learn AI with an expert.<br><em>Or be that expert.</em>');
+$('.hero .hsub').textContent=L('Från teori till ett beslut du kan försvara.','From theory to a decision you can defend.');
+$('.hero .lede').textContent=L('En svensk akademi under utveckling för yrkesverksamma och avancerade studenter. Studera själv, privat eller i en onlineklass.','A Swedish academy in development for professionals and advanced students. Study independently, one-to-one or in an online class.');
+$('.hero .cta').innerHTML='<a class="btn" href="#apply">'+L('Jag vill undervisa','I want to teach')+'</a><a class="btn ghost" href="#wait5">'+L('Jag vill lära mig AI','I want to learn AI')+'</a>';
+$('#truth').innerHTML='<a href="#b6tools">'+L('Välj bland 39 lärarämnen','Choose from 39 teaching subjects')+'</a> · <a href="#subjects6">'+L('Utforska kurser','Explore courses')+'</a><br><a href="#investors">'+L('Investerarpitch','Investor pitch')+'</a> · <a href="#intelligence">Course Intelligence</a> · <a href="#studio">'+L('Se klassrummet','Classroom tour')+'</a>'+head('Vad är på riktigt?','What is real?')+tag5(0)+' '+L('Testbara kalkyler, frågor och klassrumsskiss.','Interactive estimates, questions and classroom sketch.')+'<br>'+tag5()+' '+L('Livepass, intyg och utbetalningar.','Live sessions, certificates and payouts.')+'<br>'+tag5(2)+' '+L('Efterfrågan, priser och tillväxt.','Demand, prices and growth.');
+$$('main section').forEach(el=>{let b=el.querySelector('h2');if(b&&!el.querySelector('.tag5'))b.insertAdjacentHTML('beforebegin',tag5(['prices','dashboard','investors'].includes(el.id)?2:1));else if(b&&el.querySelector('.tag5'))el.querySelector('.tag5').outerHTML=tag5(['prices','dashboard','investors'].includes(el.id)?2:1)});
+$('#tracks').innerHTML=two(tag5()+head('För dig som vill undervisa','For educators')+p('Ta med ett svårt beslut från jobbet. Visa hur du hade granskat en modell som gynnar klick på bekostnad av variation. Du väljer privatpass, onlineklasser eller båda.','Bring a tough decision from work. Show how you would audit a model that trades diversity for clicks. Offer private sessions, online groups or both.')+go('apply','Bli pionjärlärare','Join our Founding Educators'),tag5()+head('För dig som vill lära dig','For learners')+p('Är detta för mig? Du kan grunderna i Python, vill förstå varför en modell beter sig som den gör och har kanske ett eget problem att testa.','Is this for me? You know basic Python, want to understand model behaviour and might have a work problem to explore.')+go('learn','Prova ett fall','Try a case')+go('prices','Se priser','Explore pricing'))+
+'<form class="pane" id="wait5">'+tag5(0)+head('Anmäl intresse för piloten','Join the pilot waitlist')+p('Vi tar emot intresse via mejl. Du skickar själv och får en plats först efter personlig bekräftelse. Ingen betalning.','Interest is handled by email. Send the draft yourself and wait for personal confirmation before counting on a place. No charge.')+'<div class="duo"><label>'+L('E-post','Email')+'<input name="mail" type="email" required maxlength="160"></label><label>'+L('Roll','Role')+'<select name="role">'+L('<option>Deltagare</option><option>Lärare</option><option>Investerare</option>','<option>Learner</option><option>Educator</option><option>Investor</option>')+'</select></label></div><label>'+L('Intresseområde och önskat format','Interest and preferred format')+'<input name="area" required maxlength="200" placeholder="Python, MLOps, NLP…"></label><button>'+L('Öppna mejlutkast','Open email draft')+'</button><div hidden id="draft5" role="status">'+L('Skicka i mejlprogrammet eller kopiera texten till ','Send from your email app or copy to ')+EMAIL+'<textarea readonly aria-label="Email"></textarea></div></form>';
+$('#wait5').onsubmit=e=>{e.preventDefault();let d=new FormData(e.target),body=[d.get('mail'),d.get('role'),d.get('area')].join('\n');$('#draft5').hidden=false;$('#draft5 textarea').value=body;location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('TaliSence Academy · Pilot')+'&body='+encodeURIComponent(body)};
+$('#learn').innerHTML=tag5()+h('Ditt AI-körkort','Your AI driving licence')+rail5(L('<b>◎ Välj</b>1 490 kr för basen|<b>▤ Teori</b>I egen takt|<b>✓ Modulprov</b>Hitta luckor|<b>◉ Livecase</b>Valfri lärartid från 30 min|<b>✎ Slutprov</b>Försvara beslutet|<b>◇ Intyg</b>Visa vad du löst','<b>◎ Choose</b>SEK 1,490 base|<b>▤ Theory</b>Self-paced|<b>✓ Module test</b>Identify gaps|<b>◉ Live case</b>Optional teaching from 30 min|<b>✎ Final</b>Defend your decision|<b>◇ Certificate</b>Show your work'))+two(head('Livecase · klick eller variation?','Live case · clicks or diversity?')+p('En fiktiv nyhetstjänst får 12 % fler klick men antalet ämnen per läsare faller från 8 till 5. Jämför lika långa perioder och målgrupper. Hur skiljer du en filterbubbla från ett tillfälligt nyhetsintresse?','A fictional news service gains 12% more clicks but topics per reader drop from 8 to 5. Compare matched windows and cohorts. How do you separate a filter bubble from a temporary news event?')+p('Lämna en notebook med ett mått på variation, ett kontrollerat test och en gräns för återställning. Försvara ditt förslag inför läraren.','Submit a notebook with a diversity metric, a controlled trial and a rollback rule. Defend it to the teacher.'),head('Vad visar intyget?','What does the certificate show?')+p('I expertspåret granskar en godkänd lärare mätmetod, testdesign och beslut. Alla tre måste motiveras. Ett godkänt arbete ger ett planerat kompetensintyg. Ren självstudie omfattar ingen expertbedömning.','In the expert track an approved teacher reviews measurement, experiment design and the decision. All three require justification. Passing is intended to earn a skills certificate. Self-study alone includes no expert review.')+head('Vad du inte får','What it does not offer')+p('Ingen ackreditering, examen eller anställningsgaranti.','No accreditation, degree or job guarantee.'))+tag5(0)+head('Prova tre frågor','Try three questions')+'<div id="quiz5"></div>';
+let quiz=L([['Grund','Vad mäter klickfrekvens?','Klick / visningar','Antal ämnen',0,'Du kan tolka ett grundmått. Prova nästa nivå.'],['Fortsättning','Vilket mått fångar bredd vid lika många visningar?','Totala klick','Unika ämnen per läsare',1,'Du skiljer variation från engagemang. Testa experimentdesign.'],['Avancerad','Hur testar du en ny rankning?','Slumpade grupper med stoppregel','Enbart jämförelse med gårdagen',0,'Du kan resonera om orsak och risk. Prova expertfallet.']],[['Basic','What is click-through rate?','Clicks / impressions','Topic count',0,'You can interpret a basic metric. Try the next level.'],['Intermediate','What measures breadth at equal exposure?','Total clicks','Unique topics per reader',1,'You separate variety from engagement. Try experiment design.'],['Advanced','How would you test a new ranking?','Random groups with a stop rule','Only compare with yesterday',0,'You can reason about causality and risk. Try the expert case.']]);
+quiz.forEach(q=>{let el=document.createElement('div');el.innerHTML='<b>'+q[0]+' · '+q[1]+'</b><br><button>'+q[2]+'</button><button>'+q[3]+'</button><p aria-live="polite"></p>';el.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>el.lastChild.textContent=i===q[4]?L('Rätt. ','Correct. ')+q[5]:L('Pröva igen. Fundera på ','Try again. Consider ')+q[2+q[4]]);$('#quiz5').append(el)});
+$('#studio').innerHTML=tag5(0)+h('En minut i klassrummet','One minute in class')+p('Animerad skiss, 60 sekunder. Video illustreras med avatarer. Ingen kamera, uppkoppling eller kodkörning krävs.','60-second animated sketch. Avatars simulate video. No camera, connection or code execution required.')+'<div class="screen"><div class="row5"><b>● '+L('Videovy · simulering','Video · simulation')+'</b><span id="talk5"></span></div><div class="duo"><div class="pane"><b>'+L('Skrivtavla · ämnen per person','Board · topics per person')+'</b><svg viewBox="0 0 310 140"><path d="M24 10V115H298" stroke="#255646" fill="none"/><rect x="60" y="19" width="70" height="96" fill="#14694c"/><text x="88" y="48" fill="white">8</text><g id="after5"><rect x="178" y="55" width="70" height="60" fill="#c6e568"/><text x="205" y="88">5</text></g><path id="line5" d="M90 14Q165 10 210 48l-4 -14m4 14l-18 -1" stroke="#a23b25" stroke-width="3" stroke-dasharray="160" fill="none"/><text x="90" y="135">A</text><text x="210" y="135">B</text></svg></div><div><h3>Notebook · Python</h3><pre id="code5"></pre><b id="say5"></b></div></div><progress id="progress5" max="60"></progress><button id="play5"></button><button id="restart5">'+L('Börja om','Restart')+'</button><label id="time5" for="seek5"></label><input id="seek5" type="range" min="0" max="60" step="0.1"></div>';
+clock5=null;let draws=()=>{let k=Math.min(5,Math.floor(sec5/10));$('#play5').textContent=clock5?L('Pausa','Pause'):L('Spela','Play');$('#seek5').value=sec5;$('#progress5').value=sec5;$('#time5').textContent=Math.floor(sec5)+' / 60 s';$('#talk5').textContent=(k%2?'○ AL   ◉ MJ':'◉ AL   ○ MJ');$('#after5').style.opacity=Math.min(1,Math.max(0,(sec5-8)/4));$('#line5').style.strokeDashoffset=160*(1-Math.max(0,Math.min(1,(sec5-12)/7)));$('#code5').textContent=['a = 8','b = 5','delta = (b-a) / a','print(delta)  # -0.375','limit = -0.10','rollback = delta < limit  # True'].slice(0,k+1).join('\n');$('#say5').textContent=L(['AL · Klick ökar. Vad saknar vi?','MJ · Antalet ämnen sjunker.','AL · Beräkna relativ förändring.','MJ · Bredden minskar med 37,5 %.','AL · Vi tillåter högst 10 % tapp i testet.','MJ · Pausa och testa en bredare rankning.'],['AL · Clicks rise. What is missing?','MJ · Topic breadth drops.','AL · Calculate relative change.','MJ · Breadth falls 37.5%.','AL · Our trial allows a 10% loss.','MJ · Pause and test a broader ranking.'])[k]};
+let stop=()=>{clearInterval(clock5);clock5=null;draws()};$('#play5').onclick=()=>{if(clock5)return stop();if(sec5>=60)sec5=0;let start=performance.now()-sec5*1000;clock5=setInterval(()=>{sec5=Math.min(60,(performance.now()-start)/1000);if(sec5===60)stop();else draws()},100);draws()};$('#restart5').onclick=()=>{sec5=0;stop()};$('#seek5').oninput=e=>{sec5=+e.target.value;stop()};draws();
+let modes=L(['Privat och klass online','Endast privat','Endast klass online'],['Private and online class','Private only','Online class only']);
+$('#modes').innerHTML=box('<label>'+L('Jag vill undervisa','I want to teach')+'<select id="format5">'+modes.map((x,i)=>'<option value="'+['both','private','class'][i]+'">'+x+'</option>').join('')+'</select></label>'+p('Du väljer tider och uppdrag själv. Ansökan öppnas som mejlutkast efter granskning av fälten.','Choose your availability and assignments. After validation you can open your application as an email draft.'));$('#format5').value=mode5;$('#format5').onchange=e=>{mode5=e.target.value;hidePreview();groupCalc5()};
+$('#groups').innerHTML=tag5(0)+h('Dela lärartiden online','Share live teaching online')+p('Välj en privatlärare, gå med i en klass eller kombinera båda. Grundkursen kan köpas separat. I en klass delar alla lika på lärartiden för samma kurs, språk och tid. Priset räknas om automatiskt innan gruppen stänger.','Choose a private tutor, join a class or combine both. The base course stands alone. Classmates split tuition equally for the same course, language and time. Pricing updates automatically until enrolment closes.')+two('<button id="six5">'+L('Simulera en klass · 6 elever','Simulate a class · 6 learners')+'</button><label>'+L('Antal elever','Learners')+' <b id="gnum"></b><input type="range" min="2" max="10" value="'+group5+'" id="g5"></label><label>'+L('Lärararvode per timme','Hourly teacher fee')+'<input id="r5" type="range" min="600" max="1800" step="100" value="'+S.rate+'"></label><b id="rule5"></b><div class="bars" id="gbar"></div><small id="ginfo"></small>','<div id="gvalues"></div><button id="copy5">'+L('Dela ditt scenario','Share your scenario')+'</button><input readonly id="gshare" aria-label="URL"><small id="hint5"></small>')+tag5()+head('Välj en huslärare','Choose a designated tutor')+p('Fiktiva profiler. Prova att välja en favorit och betygsätt kurs och lärare separat. Valen gäller bara i den här vyn.','Fictional profiles. Pick a favourite and rate the course and teacher separately. Choices stay in this view.')+'<div id="profiles5"></div><div class="duo">'+L(['Kursbetyg','Lärarbetyg'],['Course rating','Educator rating']).map(x=>'<label>'+x+'<select><option>—</option>'+[1,2,3,4,5].map(i=>'<option>'+i+' / 5</option>').join('')+'</select></label>').join('')+'</div>';
+function profiles(){let el=$('#profiles5');el.innerHTML='';['A. Li · ML','M. Jones · NLP','N. Kim · Python'].forEach((n,i)=>{let b=document.createElement('button');b.textContent=(expert5===i?'♥ ':'')+n+' · '+modes[i];b.setAttribute('aria-pressed',expert5===i);b.onclick=()=>{expert5=i;profiles();$('#groups select:last-of-type')?.blur();$('#groups').querySelectorAll('select')[1].selectedIndex=0};el.append(b)})}profiles();
+$('#g5').oninput=e=>{group5=+e.target.value;groupCalc5()};$('#r5').oninput=e=>{S.rate=+e.target.value;calc()};$('#six5').onclick=()=>{S.rate=800;group5=6;$('#g5').value=6;calc()};if(location.protocol==='file:'){let btn=document.createElement('button');btn.textContent=L('Spara scenario som HTML','Save scenario as HTML');btn.onclick=()=>{let a=document.createElement('a'),raw=page5.replace('<html ', '<html data-scenario="'+new URL(scenario5()).search.slice(1).replaceAll('&','&amp;')+'" ');a.href=URL.createObjectURL(new Blob([raw],{type:'text/html'}));a.download='Academy-'+S.rate+'-'+group5+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};$('#copy5').after(btn)}
+$('#copy5').onclick=async()=>{let field=$('#gshare');try{await navigator.clipboard.writeText(field.value);$('#hint5').textContent=L('Kopierat. ','Copied. ')}catch{field.select();$('#hint5').textContent=L('Kopiera fältet. ','Copy this field. ')}if(location.protocol==='file:')$('#hint5').textContent+=L('Lokal fil. Skicka även HTML-filen och öppna den med parametrarna efter frågetecknet.','Local file. Send the HTML too and append the query parameters.')};
+$('#money').innerHTML=tag5(2)+h('Hur pengarna flödar','How money moves')+p('Exempel för enbart lärartid. Vid antagen moms på 25 % återstår 800 kr av 1 000 kr. För att läraren ska få 640 kr delas 640 med 0,80 före moms.','Tuition only. At assumed 25% VAT, SEK 800 remains from SEK 1,000. Divide the teacher fee of 640 by 0.80 before VAT.')+'<svg role="img" aria-label="Payment · 1000 / 800 / 160 + 640" viewBox="0 0 510 262"><path stroke="#307753" stroke-width="3" fill="none" d="M255 38V115M126 163V114H384V227"/>'+L(['Deltagare · 1 000 kr','Stripe · 800 kr netto','Academy · 160 kr','Lärare · 640 kr','Lärarens bank'],['Learner · SEK 1,000','Stripe · SEK 800 net','Academy · SEK 160','Teacher · SEK 640','Teacher bank']).map((v,i)=>{let x=[255,255,126,384,384][i],y=[24,80,154,154,226][i];return '<rect x="'+(x-120)+'" y="'+(y-22)+'" width="240" height="44" rx="12" fill="'+(i===3?'#cdea76':'#163e31')+'"/><text text-anchor="middle" x="'+x+'" y="'+(y+6)+'" font-size="18" fill="'+(i===3?'#163e31':'white')+'">'+v+'</text>'}).join('')+'</svg>'+p('Illustration före betalavgifter. Akademin tar ingen ansökningsavgift eller grundkursavgift av lärare. Ingen obetald forumjour eller asynkron handledning krävs.','Before processing fees. Educators pay no application or base course fees. No unpaid forum duty or asynchronous tutoring required.')+head('Vid tvist · föreslaget förlopp','Dispute · proposed process')+rail5(L('Utbetalning pausas|Invändning inom avtalad frist|Underlag granskas|Utbetalning eller återbetalning','Payout paused|Objection within agreed window|Evidence review|Pay out or refund'));
+$('#pioneers').innerHTML=tag5()+h('Bli pionjärlärare på TaliSence Academy','Join our Founding Educators')+p('Var med från början och forma framtidens globala AI-utbildning.','Help shape global AI education from day one.')+two(head('Vad du får som pionjär','Founding Educator benefits')+p('Tidig tillgång till piloten, en profil som Thomas granskar personligen och möjlighet att forma kursupplägget. Vi har ännu inga verifierade rekryteringssiffror att publicera.','Early pilot access, a profile personally reviewed by Thomas and input into course design. No verified recruitment figures are available to publish yet.'),head('Thomas Hedlund Leijon','Thomas Hedlund Leijon')+p('CTO, ansvarig rektor och lärare i bland annat matematik och programmering. Endast Thomas godkänner lärare. Ett framtida råd med 3–5 lärare skulle kunna förbereda ärenden.','CTO, academy principal and teacher of mathematics and programming. Only Thomas approves educators. A future advisory panel of 3–5 educators could prepare reviews.'))+head('Efter ansökan · föreslagna svarstider','After applying · target times')+rail5(L('Mejl · svar inom 5 arbetsdagar|Samtal · vecka 2|Stripe-verifiering · vecka 2–3|Provlektion · vecka 3|Beslut · inom 5 arbetsdagar efter komplett underlag','Email · reply in 5 business days|Interview · week 2|Stripe verification · weeks 2–3|Trial lesson · week 3|Decision · within 5 business days of complete file'));
+$('#intelligence').innerHTML=tag5(0)+h('TaliSence Academy – Course Intelligence','TaliSence Academy – Course Intelligence')+p('Vilka kurser tjänar på en expert? Modellen föreslår ett tillämpat projekt, söker rätt kompetens och skickar innehållsluckor tillbaka till Course Factory för granskning. Källkursen bevaras. Alla värden nedan är fiktiva.','Where does an expert add value? The model proposes a project, identifies required expertise and flags gaps for Course Factory review. Original courses stay intact. All values below are illustrative.')+rail5(L('Course Factory · godkänt material|TaliSence · självstudier|Academy · livecase och bedömning','Course Factory · approved content|TaliSence · self-study|Academy · live case and assessment'))+two('<div id="examples5"></div><div id="criteria5"></div>','<label><input id="missing5" type="checkbox"> '+L('Underlag saknas','Evidence missing')+'</label><h2 id="score5" aria-live="polite"></h2><progress max="100" id="meter5"></progress>'+p('85+ prioritera · 70+ pilottesta · 50+ utred · övriga avvakta. Underlagsbrist stoppar beslut. Ingen automatisk publicering eller antagning.','85+ prioritise · 70+ pilot · 50+ research · otherwise wait. Missing evidence blocks decisions. No automatic publication or admission.')+head('Vad kan återbruk spara?','Potential reuse savings')+p('Anta 100 timmar för nyproduktion och 40 för anpassning. Testa mot verklig tid för översättning, kvalitet och expertarbete.','Assume 100 hours from scratch and 40 adapting. Verify against actual translation, review and expert hours.')+'<label>'+L('Anpassning i timmar','Adaptation hours')+'<input id="cost5" type="range" min="0" max="150" value="40"></label><b id="saving5"></b>');
+let weights=[25,15,15,10,10,10,10,5],names=L('Efterfrågan|Betalningsvilja|Expertvärde|Akademiskt djup|Global skalbarhet|Lärartillgång|Ekonomi|Strategiskt värde','Demand|Willingness to pay|Expert value|Academic depth|Global scale|Teacher supply|Economics|Strategic fit').split('|');
+function score(){let n=Math.round(ci5.reduce((r,x,i)=>r+x*weights[i],0)/10)/10;$('#meter5').value=n;$('#score5').textContent=n+' / 100 · '+(missing5?L('Underlag först','Evidence first'):n>=85?L('Prioritera','Prioritise'):n>=70?L('Pilottesta','Pilot'):n>=50?L('Utred','Research'):L('Avvakta','Wait'))}
+function sliders(){$('#criteria5').innerHTML=names.map((n,i)=>'<label>'+n+' · '+weights[i]+' % · <b>'+ci5[i]+'</b><input type="range" min="0" max="100" value="'+ci5[i]+'"></label>').join('');$$('#criteria5 input').forEach((el,i)=>el.oninput=()=>{ci5[i]=+el.value;el.previousElementSibling.textContent=el.value;score()});score()}
+L(['HR','Administration','Ekonomi'],['HR','Administration','Finance']).forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{ci5=[[90,85,90,75,80,85,85,95],[80,75,80,55,80,80,65,75],[50,45,70,55,65,55,65,50]][i];sliders()};$('#examples5').append(b)});$('#missing5').checked=missing5;$('#missing5').onchange=e=>{missing5=e.target.checked;score()};sliders();$('#cost5').oninput=()=>$('#saving5').textContent=$('#cost5').value+' h · '+L('Besparing ','Saving ')+(100-$('#cost5').value)+' h';$('#cost5').oninput();
+let table=arr=>'<table>'+arr.map((r,i)=>'<tr>'+r.split('|').map((v,j)=>i&&j?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>';
+$('#pilot').innerHTML=tag5()+h('Vad vi testar först','What we test first')+p('Pilotmål för maskininlärning på svenska och engelska. Fem lärare, 30 deltagare, minst tio genomförda pass, minst 80 % nöjda svarande och noll tvister. Mät också svarsfrekvens och kostnad per genomfört pass.','Machine learning pilot in Swedish and English. Targets are five educators, 30 learners, at least ten completed sessions, at least 80% satisfied respondents and zero disputes. Track response rate and cost per completed session.')+head('Teknisk arkitektur','Technical architecture')+table(L(['Del|Byggt i demon|Planerad drift','Video|Avatarer|WebRTC','Tavla|SVG-skiss|WebSocket','Notebook|Kodexempel|JupyterHub','Betalning|Kalkyl|Stripe Connect','Intresse|Mejlutkast|Bekräftat register'],['Part|Built demo|Planned service','Video|Avatars|WebRTC','Board|SVG sketch|WebSocket','Notebook|Sample code|JupyterHub','Payment|Calculator|Stripe Connect','Interest|Email draft|Confirmed registry']))+head('Varför Sverige först?','Why start in Sweden?')+p('Vi kan testa med svenska arbetsgivare nära teamet och sedan låta samma lärare prova engelska. Målet är 35 språk med lokal granskning av exempel, prov och terminologi före varje lansering.','We can test close to the team with Swedish employers and have the same educators pilot English. The goal is 35 languages with local case, exam and terminology reviews before each launch.')+tag5(2)+p('Eurostat 2025 · 35 % av svenska företag i undersökningen använde AI. Om 1 av 100 av dessa behöver expertutbildning blir det 35 av 10 000 jämförbara företag. Testa med tre arbetsgivarpiloter. Det ger ingen global marknadsandel.','Eurostat 2025 · 35% of surveyed Swedish businesses used AI. If 1 in 100 of those needs expert training, that is 35 in 10,000 comparable businesses. Test with three employer pilots. This does not establish a global market share.')+'<div id="source5"></div>'+two(head('Vägen till 30 köp · mål','First 30 sales · targets')+p('Tre arbetsgivare × sex platser, sex köp från LinkedIn, tre från svenska AI-nätverk och tre från ett kostnadsfritt webbinarium. Räkna varje betalande plats en gång.','Three employers × six seats, six purchases from LinkedIn, three from Swedish AI networks and three from a free webinar. Count each paid seat once.'),head('Tillväxt per språk','Growth by language')+rail5(L('Lärare bjuder in kollegor|Fler granskade kursfall|Fler deltagare|Nya lärarbehov ↻','Invite peers|More reviewed cases|More learners|New educator needs ↻')))+head('Academy och Lektova','Academy and Lektova')+table(L(['Fråga|Academy · plan|Lektova · annons','Vem?|AI-praktiker|Privatlärare online','Innehåll|AI-fall från arbetet|Privatlektioner','Urval|12 kriterier och rektorsbeslut|Fullständiga krav ej verifierade','Resultat|Praktiskt prov med matris|Provform ej verifierad'],['Question|Academy · plan|Lektova · listing','Who?|AI practitioners|Online tutors','Scope|Workplace AI cases|Private lessons','Selection|12 criteria and principal review|Full criteria unverified','Outcome|Practical assessment rubric|Exam format unverified']))+'<a href="https://www.simplyhired.se/job/8wUg7TyLklr5CfteG2r5a3suXditcJsDeMia4yeuoF_M34g-xwpETQ">'+L('Lektovas lärarannons','Lektova recruitment listing')+'</a> · 2026-12-17'+p('Inget jämförbart totalpris har verifierats.','No comparable total price verified.')+head('Vanliga invändningar','Common questions')+L(['Finns det inte gratis AI-kurser?|Jo, de räcker ofta för teori. Här kan du få ditt eget beslut granskat.','Varför inte bara läsa dokumentationen?|Dokumentationen beskriver verktyget. Läraren kan utmana hur du använder det.','Är 800 kr i timmen för dyrt?|Det är ett tänkt lärararvode före skatt. Dela ett pass med andra eller välj självstudier.'],['Are there free AI courses?|Yes, often enough for theory. Here an expert can review your own decision.','Why not read the documentation?|Docs describe the tool. A teacher can challenge how you use it.','Is SEK 800 an hour too much?|It is a sample teacher fee before tax. Share a session or study independently.']).map(x=>'<details><summary>'+x.split('|')[0]+'</summary>'+x.split('|')[1]+'</details>').join('')+go('wait5','Diskutera en arbetsgivarpilot','Explore a company pilot');
+let src='<small class="src5"><a href="https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/33473.pdf#page=13">Eurostat · 2024–2025</a> · '+L('AI-användning, inte efterfrågan på Academy.','AI usage, not Academy demand.')+'</small>';$('#source5').innerHTML=src;$$('.stat [data-i^="im_v"]').forEach(el=>{let par=el.parentNode;par.querySelector('.src5')?.remove();par.insertAdjacentHTML('beforeend',src)});
+$('#changes').innerHTML='<b>2026-12-18 · v8 · '+L('Ändringslogg','Change log')+'</b>'+p('Alla 39 ämnen visas direkt i sex kategorier. Två målgruppsspår, mejlformulär, klasskalkyl, kvitto, animerat klassrum och uppdaterad investerarpitch.','All 39 subjects are visible in six categories. Two audience paths, email forms, class calculator, receipt, animated classroom and revised investor pitch.')+go('top','Till toppen','Back to top');rec5()}
+
+setLang(lang,false);
+
+/* ---------- hero ribbon art ---------- */
+try{(function(){
+  var NS='http://www.w3.org/2000/svg',TAU=Math.PI*2,small=mq('(max-width: 900px)');
+  var R=[
+    {g:$('#rb'),n:small?26:40,cx:470,ax:190,fx:.82,px:2.2,ay:36,fy:1.6,tw:1.05,pt:.4,w:300,sq:.62,sp:.5,st:.35,sw:.9,o:.75},
+    {g:$('#ra'),n:small?30:48,cx:430,ax:230,fx:1.05,px:.2,ay:50,fy:1.2,tw:1.45,pt:1.9,w:250,sq:.5,sp:-.4,st:.5,sw:.75,o:.7},
+    {g:$('#rc'),n:small?8:12,cx:520,ax:150,fx:1.3,px:4,ay:30,fy:2,tw:.8,pt:3,w:120,sq:.8,sp:.6,st:-.45,sw:.6,o:.35}
+  ],STEPSN=small?56:84;
+  R.forEach(function(r){r.p=[];for(var i=0;i<r.n;i++){var p=document.createElementNS(NS,'path'),u=i/(r.n-1)-.5;p.setAttribute('stroke-width',r.sw);p.setAttribute('stroke-opacity',(r.o*(.35+1.3*Math.abs(u))).toFixed(2));r.g.appendChild(p);r.p.push(p)}});
+  function draw(ph){
+    for(var a=0;a<R.length;a++){var r=R[a];
+      for(var i=0;i<r.n;i++){var u=i/(r.n-1)-.5,d='';
+        for(var k=0;k<=STEPSN;k++){var tt=k/STEPSN,
+          sx=r.cx+r.ax*Math.sin(tt*r.fx*TAU+r.px+ph*r.sp),
+          sy=-60+920*tt+r.ay*Math.sin(tt*r.fy*TAU+ph*.6),
+          th=tt*r.tw*TAU+r.pt+ph*r.st,
+          w=r.w*(.55+.45*Math.sin(tt*Math.PI*1.3+a)),
+          x=sx+u*w*Math.cos(th),y=sy+u*w*Math.sin(th)*r.sq;
+          d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
+        r.p[i].setAttribute('d',d);}}
+  }
+  var ph=0;draw(ph);
+  if(mq('(prefers-reduced-motion: reduce)')||!window.requestAnimationFrame)return;
+  var vis=true,last=0;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe($('#art'));
+  function tick(ts){requestAnimationFrame(tick);if(!vis||document.hidden||ts-last<42)return;last=ts;ph+=.006;draw(ph)}
+  requestAnimationFrame(tick);
+})()}catch(e){}
+})();
+</script>
+</body>
+</html>
