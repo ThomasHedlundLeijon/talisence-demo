@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>TaliSence Coach, förslag för påseende</title>
+<meta name="description" content="Förslag: boka ett samtal med en coach hos TaliSence.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Till innehållet</a>
+<div class="review">
+  <div class="wrap">
+    <p><strong>Förslag för påseende.</strong> Coacherna är påhittade och inget skickas eller bokas på riktigt.</p>
+    <div class="roles" role="group" aria-label="Visa sidan som">
+      <button type="button" data-role="kund">Visa som kund</button>
+      <button type="button" data-role="coach">Visa som coach<span id="count"></span></button>
+    </div>
+    <button type="button" id="reset">Börja om</button>
+  </div>
+</div>
+<header class="wrap top"><img src="logo.png" alt="TaliSence" height="92"></header>
+
+<main id="main">
+  <div id="kund">
+    <section class="wrap intro">
+      <h1>Boka ett samtal med en coach</h1>
+      <p>Välj en ledig tid i schemat. Coachen tackar ja eller föreslår en annan tid, och du får besked via mejl. Samtalet är online och tar 30 minuter.</p>
+    </section>
+
+    <section class="wrap" id="schema" aria-label="Lediga tider">
+      <p id="moving" class="notice" hidden>Välj en ny tid i schemat. Den gamla bokningen ligger kvar tills du har skickat den nya. <button type="button" id="stopmove">Behåll den gamla tiden</button></p>
+      <div class="filters">
+        <div role="group" aria-label="Område" id="areas"></div>
+        <div role="group" aria-label="Språk" id="langs"></div>
+      </div>
+      <div class="weekbar">
+        <button type="button" id="prev" aria-label="Föregående vecka">‹</button>
+        <h2 id="week" aria-live="polite"></h2>
+        <button type="button" id="next" aria-label="Nästa vecka">›</button>
+        <p>Svensk tid</p>
+      </div>
+      <div id="board"></div>
+      <p id="empty" class="hint" hidden></p>
+    </section>
+
+    <section class="wrap" id="mine" hidden>
+      <h2 tabindex="-1">Mina bokningar</h2>
+      <ul id="minelist" class="list"></ul>
+    </section>
+
+    <section class="wrap how">
+      <h2>Så går det till</h2>
+      <ol>
+        <li><strong>Du skickar en förfrågan.</strong> Tiden reserveras direkt, så att ingen annan kan ta den.</li>
+        <li><strong>Coachen svarar.</strong> Du får ett ja, ett nej eller ett förslag på en annan tid.</li>
+        <li><strong>Ni ses online.</strong> Möteslänken kommer i kalenderinbjudan. Du kan byta tid eller avboka själv.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div id="coach" hidden>
+    <section class="wrap intro">
+      <h1>Coachens sida</h1>
+      <p>Här svarar coachen på förfrågningar och bestämmer sina egna lediga tider. I den färdiga tjänsten kräver sidan inloggning.</p>
+      <label class="pick">Visa för <select id="pick"></select></label>
+    </section>
+    <section class="wrap">
+      <h2>Förfrågningar</h2>
+      <ul id="requests" class="list"></ul>
+    </section>
+    <section class="wrap">
+      <h2>Lediga tider</h2>
+      <p class="lead">Tryck på en halvtimme för att öppna eller stänga den. Kunderna ser ändringen direkt.</p>
+      <div class="weekbar">
+        <button type="button" id="cprev" aria-label="Föregående vecka">‹</button>
+        <h3 id="cweek" aria-live="polite"></h3>
+        <button type="button" id="cnext" aria-label="Nästa vecka">›</button>
+      </div>
+      <div class="hourswrap"><div id="hours"></div></div>
+    </section>
+  </div>
+
+  <section class="decide">
+    <div class="wrap">
+      <h2>Att bestämma före lansering</h2>
+      <p>Den här rutan är bara för er som granskar och följer inte med till den färdiga sidan.</p>
+      <ul>
+        <li>Vilka är de riktiga coacherna, och vilka områden och språk ska de ha?</li>
+        <li>Är samtalet gratis, eller ska det kosta något? Förslaget visar inget pris.</li>
+        <li>Hur sent får kunden avboka eller byta tid?</li>
+        <li>Hur snabbt ska coachen svara, och vad händer om ingen svarar?</li>
+        <li>Vilken mötestjänst ska användas, och från vilken adress ska mejlen gå?</li>
+        <li>Var på talisence.se ska länken ligga, och vad ska den heta?</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog id="dialog" aria-labelledby="dh">
+  <form id="form">
+    <button type="button" id="close" aria-label="Stäng">×</button>
+    <h2 id="dh"></h2>
+    <p id="slot"></p>
+    <label>Namn <input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>E-post <input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label>Företag <small>valfritt</small> <input name="company" autocomplete="organization" maxlength="120"></label>
+    <label>Område <select name="topic" id="topic"></select></label>
+    <label>Vad vill du ha hjälp med? <textarea name="message" rows="3" required maxlength="600"></textarea></label>
+    <p class="fine">I förslaget sparas uppgifterna bara i den här webbläsaren. Använd gärna påhittade uppgifter.</p>
+    <button type="submit" class="primary" id="send">Skicka förfrågan</button>
+  </form>
+</dialog>
+<div id="toast" aria-hidden="true"></div>
+<div id="live" class="sr" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
